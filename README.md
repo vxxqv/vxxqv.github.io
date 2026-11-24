@@ -1,3 +1,9 @@
 # vxxqv.github.io
 
-This GitHub Pages homepage sends visitors to the [OpenOmicsBench project site](https://vxxqv.github.io/openomicsbench/). The HTML also provides a visible link if automatic redirection is disabled.
+[Live research portfolio](https://vxxqv.github.io/)
+
+Source for Vivaan Patni’s research portfolio. The site presents OpenOmicsBench, research software, and versioned research archives, with previews based on existing project material. GitHub Pages serves the static site from the repository root.
+
+## License
+
+The [MIT License](LICENSE) covers the original site source and its software documentation. Linked projects, figures, and data retain their own terms.
