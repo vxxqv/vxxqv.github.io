@@ -1,6 +1,5 @@
 # Changelog
 
-## Portfolio launch
+## v1.0.0
 
-- Replace the root redirect with a research portfolio and a prominent OpenOmicsBench link.
-- Add project previews, repository links, and links to versioned archives.
+Launch the research portfolio with research software previews, links to versioned archives, and OpenOmicsBench as the main project.
