@@ -1,5 +1,9 @@
 # vxxqv.github.io
 
+[![Repository checks](https://github.com/vxxqv/vxxqv.github.io/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vxxqv/vxxqv.github.io/actions/workflows/ci.yml)
+
+[Verification and examples](docs/verification.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 [Live research portfolio](https://vxxqv.github.io/)
 
 Source for Vivaan Patni’s research portfolio. The site presents OpenOmicsBench, research software, and versioned research archives, with previews based on existing project material. GitHub Pages serves the static site from the repository root.
