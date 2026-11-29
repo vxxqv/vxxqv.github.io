@@ -78,19 +78,23 @@
     </section>
 
     <section class="portfolio-section release-section" aria-labelledby="example">
-      <h2 id="example" tabindex="-1">Try it with CellMeta Receipt v0.2.0</h2>
+      <h2 id="example" tabindex="-1">Try it with CellMeta Receipt v0.2.1</h2>
       <p>Save both files to an empty folder. Open a terminal there with Python 3.11 or newer and virtual-environment support available. The wheel works on Windows and Linux.</p>
       <div class="links">
-        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.0/cellmeta_receipt-0.2.0-py3-none-any.whl">Download the v0.2.0 wheel</a>
-        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.0/SHA256SUMS.txt">Download SHA256SUMS.txt</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.1/cellmeta_receipt-0.2.1-py3-none-any.whl">Download the v0.2.1 wheel</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.1/SHA256SUMS.txt">Download SHA256SUMS.txt</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.2.1">Release notes</a>
+        <a href="https://doi.org/10.5281/zenodo.24664720">Versioned source archive and citation</a>
       </div>
       <details class="release-commands">
         <summary>Windows PowerShell</summary>
-        <pre><code id="windows-commands">$wheel = 'cellmeta_receipt-0.2.0-py3-none-any.whl'
+        <pre><code id="windows-commands">$wheel = 'cellmeta_receipt-0.2.1-py3-none-any.whl'
+$expected = '0406823c172a72326451c0872a255970cb76c8d116d2e4508d0fdacf3c2c3831'
 $pattern = '^[a-f0-9]{64}\s+' + [regex]::Escape($wheel) + '$'
 $records = @(Get-Content -LiteralPath SHA256SUMS.txt | Where-Object { $_ -match $pattern })
-if ($records.Count -ne 1) { throw "Expected one checksum for $wheel." }
-$expected = ($records[0] -split '\s+', 2)[0]
+if ($records.Count -ne 1 -or ($records[0] -split '\s+', 2)[0] -ne $expected) {
+    throw "Expected the published checksum for $wheel."
+}
 if ((Get-FileHash -LiteralPath $wheel -Algorithm SHA256).Hash -ne $expected) {
     throw "Checksum mismatch for $wheel."
 }
@@ -101,17 +105,25 @@ if ($LASTEXITCODE -ne 0) { throw 'Wheel installation failed.' }
 .\.venv\Scripts\cellmeta-receipt.exe --version</code></pre>
       </details>
       <details class="release-commands">
-        <summary>Linux shell</summary>
+        <summary>Linux Bash</summary>
         <pre><code id="linux-commands">(
-    set -eu
-    wheel=cellmeta_receipt-0.2.0-py3-none-any.whl
-    awk -v wheel="$wheel" '{ sub(/\r$/, "") } $2 == wheel' SHA256SUMS.txt | sha256sum --check -
+    set -euo pipefail
+    wheel=cellmeta_receipt-0.2.1-py3-none-any.whl
+    expected=0406823c172a72326451c0872a255970cb76c8d116d2e4508d0fdacf3c2c3831
+    awk -v wheel="$wheel" -v expected="$expected" '
+        { sub(/\r$/, "") }
+        $2 == wheel { count++; digest = $1 }
+        END {
+            if (count != 1 || digest != expected) exit 1
+            print digest "  " wheel
+        }
+    ' SHA256SUMS.txt | sha256sum --check --strict -
     python3 -m venv .venv
     .venv/bin/python -m pip install --no-index --no-deps "./$wheel"
     .venv/bin/cellmeta-receipt --version
 )</code></pre>
       </details>
-      <p>Check that the command prints <code>cellmeta-receipt 0.2.0</code>. If the hash differs, download both files again from the same release before retrying.</p>
+      <p>Check that the command prints <code>cellmeta-receipt 0.2.1</code>. If the hash differs, download both files again from the same release before retrying.</p>
     </section>
 
     <section class="release-scope" aria-labelledby="scope">
