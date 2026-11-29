@@ -76,6 +76,24 @@ class FirstUseTest(unittest.TestCase):
         expect(page.get_by_role("heading", name="Audit a single-cell handoff", level=1)).to_be_visible()
         self.no_horizontal_overflow(page)
 
+    def test_homepage_separates_benchmark_destinations_and_focuses_software(self):
+        page = self.page(320, java_script_enabled=False, forced_colors="active")
+        self.assertTrue(page.goto(self.base_url + "/").ok)
+        feature = page.locator("#openomicsbench")
+        for label, href in (
+            ("Try the browser demo", "https://vxxqv.github.io/openomicsbench/demo.html"),
+            ("Benchmark catalog", "/openomicsbench/#collection"),
+            ("Project overview", "/openomicsbench/"),
+        ):
+            expect(feature.get_by_role("link", name=label, exact=True)).to_have_attribute("href", href)
+
+        page.get_by_role("link", name="Software", exact=True).press("Enter")
+        expect(page).to_have_url(self.base_url + "/#software")
+        expect(page.get_by_role("region", name="Software and simulations")).to_be_focused()
+        expect(page.get_by_role("heading", name="Software and simulations")).to_have_css("outline-style", "solid")
+        expect(page.get_by_role("heading", name="Find a research tool by task")).to_be_in_viewport()
+        self.no_horizontal_overflow(page)
+
     def test_guide_download_matches_published_manifest_without_javascript(self):
         page = self.page(1280, java_script_enabled=False, forced_colors="active")
         self.assertTrue(page.goto(self.base_url + GUIDE_PATH).ok)
