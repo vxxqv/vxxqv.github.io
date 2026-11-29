@@ -1,0 +1,70 @@
+name: Snakemake single-cell handoff
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/handoff-snakemake.yml'
+      - '.gitattributes'
+      - 'guides/single-cell-handoff/binding/**'
+      - 'guides/single-cell-handoff/files/examples/**'
+      - 'integrations/nextflow/handoff/run_check.py'
+      - 'integrations/snakemake/handoff/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/handoff-snakemake.yml'
+      - '.gitattributes'
+      - 'guides/single-cell-handoff/binding/**'
+      - 'guides/single-cell-handoff/files/examples/**'
+      - 'integrations/nextflow/handoff/run_check.py'
+      - 'integrations/snakemake/handoff/**'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install pinned Snakemake and verify the receipt tools
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check 'snakemake==9.27.2'
+          tools=$(mktemp -d "$RUNNER_TEMP/handoff-snakemake.XXXXXXXX")
+          mkdir "$tools/bin"
+          wheel=cellmeta_receipt-0.2.0-py3-none-any.whl
+          archive=counts-matrix-receipt-v0.3.0-linux-amd64.tar.gz
+          (
+            cd "$tools"
+            curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
+              --output "$wheel" "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.0/$wheel"
+            curl --fail --silent --show-error --location --retry 3 --proto '=https' --proto-redir '=https' \
+              --output "$archive" "https://github.com/vxxqv/counts-matrix-receipt/releases/download/v0.3.0/$archive"
+            printf '%s  %s\n' \
+              'e163ee6031d5672ae856f00c3c8edfb986b0d2d3944222d1f5bed60946b135a7' "$wheel" \
+              'c2ae5bff7237c63ec59fb4a69d89ab195c62c36e97d7c8f05dd09a74c0acacab' "$archive" | sha256sum --check --strict
+            python -m pip install --disable-pip-version-check --no-index --no-deps "$wheel"
+            tar -xzf "$archive" -C bin counts-matrix-receipt
+          )
+          chmod +x "$tools/bin/counts-matrix-receipt"
+          printf '%s\n' "$tools/bin" >> "$GITHUB_PATH"
+      - name: Verify all six scheduler outcomes and retained receipts
+        shell: bash
+        run: python -B integrations/snakemake/handoff/smoke.py --reports "$RUNNER_TEMP/handoff-snakemake-evidence"
+      - name: Save the synthetic receipts
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: snakemake-handoff-receipts
+          path: ${{ runner.temp }}/handoff-snakemake-evidence
+          retention-days: 7
+          if-no-files-found: error
