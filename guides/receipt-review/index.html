@@ -131,15 +131,17 @@
         <li><strong>Spatial QC and HGNC.</strong> Check sample and spot IDs, recorded reasons and evidence rows, as well as original result identifiers, weights, and group names.</li>
         <li><strong>Metadata and counts.</strong> Check observation IDs, column names, and before-and-after values. Count receipts can include literal feature and observation IDs, exact counts, and samples of added or removed IDs.</li>
       </ul>
-      <p>CellMeta Receipt and Donor Split Audit offer <code>--counts-only</code> to omit detailed values and identities. Review the remaining totals and input fingerprints before sharing, especially for small cohorts.</p>
+      <p>Omics Design Audit and Counts Matrix Receipt can produce counts-only summaries without identifiers, exact values, or input fingerprints. Keep the detailed receipt for verification. CellMeta Receipt and Donor Split Audit also omit detailed identities with <code>--counts-only</code>, and retain input fingerprints. Review the totals each format exposes, especially for small cohorts.</p>
       <p>Keep the unmodified receipt and its exact inputs and settings for replay. Use a synthetic example when the original receipt cannot be shared.</p>
       <div class="links">
+        <a href="https://vxxqv.github.io/omics-design-audit/examples/confounded-counts.json">Aggregate design example</a>
+        <a href="https://vxxqv.github.io/counts-matrix-receipt/examples/drift-summary.json">Aggregate count example</a>
         <a href="https://vxxqv.github.io/cellmeta-receipt/#share-title">CellMeta counts-only guidance</a>
         <a href="https://github.com/vxxqv/donor-split-audit/blob/main/docs/format.md#receipt">Donor Split receipt fields</a>
       </div>
     </section>
 
-    <p class="review-followup">For a complete replay of the metadata, count and observation-order checks, open the <a href="../single-cell-handoff/">worked single-cell handoff</a>.</p>
+    <p class="review-followup">For a complete replay of the metadata, count and observation-order checks, open the <a href="../single-cell-handoff/">worked single-cell handoff</a>. The <a href="../single-cell-handoff/#captured-run">captured run</a> shows which exact inputs and results can travel together for a synthetic example.</p>
   </main>
   <footer><div class="wrap">
     <span>Vivaan Patni</span>

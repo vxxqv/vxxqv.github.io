@@ -36,9 +36,9 @@ class ReceiptReviewGuideTest(unittest.TestCase):
     def test_example_links_point_to_exact_json_reports(self):
         prefix = "https://vxxqv.github.io/"
         examples = {
-            "omics-design-audit": ("confounded.json",),
+            "omics-design-audit": ("confounded.json", "confounded-counts.json"),
             "cellmeta-receipt": ("receipt.json", "axis-positional.json"),
-            "counts-matrix-receipt": ("drift.json",),
+            "counts-matrix-receipt": ("drift.json", "drift-summary.json"),
             "donor-split-audit": ("report.json", "unresolved.json"),
             "spatial-qc-ledger": ("ledger.json",),
             "hgnc-release-audit": ("receipt.json",),
