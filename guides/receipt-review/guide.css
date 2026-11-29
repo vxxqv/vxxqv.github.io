@@ -1,0 +1,21 @@
+.receipt-guide { max-width: 62rem; }
+.receipt-guide .guide-intro { grid-template-columns: minmax(0, 1fr); }
+.receipt-guide h1 { max-width: 18ch; }
+.receipt-guide code { font-size: .92em; overflow-wrap: anywhere; }
+.review-note {
+  padding: .9rem 1.05rem;
+  border-inline-start: .2rem solid var(--accent);
+  background: var(--card);
+}
+.review-note h2 { font-size: 1.36rem; }
+.review-note p { max-width: 66ch; }
+.review-index { min-height: auto; margin-block: .7rem 1.15rem; gap: 0 1rem; }
+.review-index a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.review-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
+.review-grid h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); scroll-margin-top: .8rem; }
+.review-grid h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.review-grid dl { margin: .65rem 0 0; }
+.review-grid dt { margin-top: .53rem; font-weight: 650; }
+.review-grid dd { margin: .15rem 0 0; color: var(--muted); }
+.review-grid a { font-size: .9rem; }
+.review-followup { margin: 1.7rem 0 2.5rem; }

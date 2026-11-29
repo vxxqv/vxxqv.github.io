@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the next input or evidence to inspect when a bioinformatics receipt flags a problem.">
+  <meta name="theme-color" content="#f7f6ef">
+  <link rel="canonical" href="https://vxxqv.github.io/guides/receipt-review/">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="guide.css">
+  <title>When a receipt needs review | Vivaan Patni</title>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header><nav class="wrap" aria-label="Portfolio navigation">
+    <a class="brand" href="../../">Vivaan Patni</a>
+    <a href="../../#workflow-index">Research toolkit</a>
+    <a href="../single-cell-handoff/">Single-cell walkthrough</a>
+  </nav></header>
+  <main class="wrap receipt-guide" id="content" tabindex="-1">
+    <div class="intro guide-intro">
+      <h1>When a receipt needs review</h1>
+      <p>Choose the tool that produced your receipt to find the next file or piece of evidence to inspect.</p>
+    </div>
+
+    <section class="review-note" aria-labelledby="before-review">
+      <h2 id="before-review">Start with the reported outcome</h2>
+      <p>Keep the original inputs and settings. Resolve any input or execution error before interpreting findings. A replay checks whether a receipt matches its original inputs. It can succeed for a blocked contrast, an incomplete split, or different counts.</p>
+    </section>
+
+    <nav class="review-index" aria-label="Receipt tools">
+      <a href="#design">Model contrasts</a>
+      <a href="#donor">Split assignments</a>
+      <a href="#spatial">Spatial QC</a>
+      <a href="#hgnc">HGNC releases</a>
+      <a href="#cellmeta">Cell metadata</a>
+      <a href="#counts">Sparse counts</a>
+    </nav>
+
+    <div class="grid review-grid">
+      <article aria-labelledby="design">
+        <h2 id="design" tabindex="-1">Omics Design Audit</h2>
+        <dl>
+          <dt>Blocked contrast</dt>
+          <dd>Open the contrast’s null-space witness and review the coefficient directions this design cannot distinguish.</dd>
+          <dt>Sample header mismatch</dt>
+          <dd>Compare the missing or extra IDs with the original feature table and model rows before using the contrast.</dd>
+        </dl>
+        <div class="links">
+          <a href="https://vxxqv.github.io/omics-design-audit/examples/confounded.json">Confounded design receipt</a>
+          <a href="https://github.com/vxxqv/omics-design-audit/blob/main/docs/workflow.md">Design audit workflow</a>
+        </div>
+      </article>
+
+      <article aria-labelledby="donor">
+        <h2 id="donor" tabindex="-1">Donor Split Audit</h2>
+        <dl>
+          <dt><code>blocked</code></dt>
+          <dd>Choose the affected fold and required identity level. Open a crossing witness to find the first source line in each partition.</dd>
+          <dt><code>incomplete</code></dt>
+          <dd>Run <code>locate-unresolved</code> on the original TSV with the same <code>--require</code> and <code>--cell-scope</code> settings to get the lines and missing fields.</dd>
+        </dl>
+        <div class="links">
+          <a href="https://vxxqv.github.io/donor-split-audit/examples/report.json">Split audit receipt</a>
+          <a href="https://vxxqv.github.io/donor-split-audit/examples/unresolved.json">Missing fields on lines 14–16</a>
+          <a href="https://github.com/vxxqv/donor-split-audit/blob/main/docs/format.md">Split audit format</a>
+        </div>
+      </article>
+
+      <article aria-labelledby="spatial">
+        <h2 id="spatial" tabindex="-1">Spatial QC Ledger</h2>
+        <dl>
+          <dt>Unknown exit or reentry reason</dt>
+          <dd>Choose the destination stage and select <strong>Find spots with missing evidence</strong>. Check those pairs against the records for that stage.</dd>
+        </dl>
+        <p>The audit writes a ledger with unknown reasons. Use <code>--fail-on-unknown</code> to make that finding return exit 1.</p>
+        <div class="links">
+          <a href="https://vxxqv.github.io/spatial-qc-ledger/examples/ledger.json">Worked ledger with recorded reasons</a>
+          <a href="https://github.com/vxxqv/spatial-qc-ledger/blob/main/docs/format.md">Ledger evidence format</a>
+        </div>
+      </article>
+
+      <article aria-labelledby="hgnc">
+        <h2 id="hgnc" tabindex="-1">HGNC Release Audit</h2>
+        <dl>
+          <dt><code>needs_attention: true</code></dt>
+          <dd>Choose <strong>Rows needing review</strong> and compare the matches for the flagged source line in both releases. Review every candidate when a match is ambiguous.</dd>
+        </dl>
+        <p>Use <code>--fail-on-attention</code> to return exit 1 when the audit flags any row.</p>
+        <div class="links">
+          <a href="https://vxxqv.github.io/hgnc-release-audit/examples/receipt.json">Release receipt with flagged rows</a>
+          <a href="https://github.com/vxxqv/hgnc-release-audit/blob/main/docs/receipt.md">HGNC receipt format</a>
+        </div>
+      </article>
+
+      <article aria-labelledby="cellmeta">
+        <h2 id="cellmeta" tabindex="-1">CellMeta Receipt</h2>
+        <dl>
+          <dt><code>check</code> reports <code>compatible: false</code></dt>
+          <dd>Open the first unexpected typed finding and inspect that field in both snapshots with the policy used for the run.</dd>
+          <dt><code>check-axis</code> reports <code>compatible: false</code></dt>
+          <dd>Check which IDs are missing or unexpected. For a positional reorder, inspect the first differing shared position in the order the receiving step will use.</dd>
+        </dl>
+        <div class="links">
+          <a href="https://vxxqv.github.io/cellmeta-receipt/examples/receipt.json">Unexpected metadata changes</a>
+          <a href="https://vxxqv.github.io/cellmeta-receipt/examples/axis-positional.json">Positional mismatch receipt</a>
+          <a href="https://github.com/vxxqv/cellmeta-receipt/blob/main/docs/axis-preflight.md">Observation alignment guide</a>
+        </div>
+      </article>
+
+      <article aria-labelledby="counts">
+        <h2 id="counts" tabindex="-1">Counts Matrix Receipt</h2>
+        <dl>
+          <dt><code>state</code> is <code>different</code></dt>
+          <dd>Check <strong>ID alignment</strong> for added or missing IDs. For changed values on shared IDs, open <strong>Exact count changes</strong> and inspect the recorded feature and observation pair.</dd>
+        </dl>
+        <p><code>verify</code> can return exit 0 for this receipt when replay reproduces the reported differences.</p>
+        <div class="links">
+          <a href="https://vxxqv.github.io/counts-matrix-receipt/examples/drift.json">Changed counts, same totals</a>
+          <a href="https://github.com/vxxqv/counts-matrix-receipt/blob/main/docs/receipt-format.md">Count comparison format</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="review-followup">For a complete replay of the metadata, count and observation-order checks, open the <a href="../single-cell-handoff/">worked single-cell handoff</a>.</p>
+  </main>
+  <footer><div class="wrap">
+    <span>Vivaan Patni</span>
+    <a href="../../#workflow-index">Back to the research toolkit</a>
+  </div></footer>
+</body>
+</html>
