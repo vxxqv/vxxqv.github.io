@@ -14,6 +14,7 @@ from playwright.sync_api import expect, sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE_PATH = "/guides/single-cell-handoff/"
 REVIEW_PATH = "/guides/receipt-review/"
+VERIFICATION_PATH = "/guides/release-verification/"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -108,6 +109,23 @@ class FirstUseTest(unittest.TestCase):
             "href", "https://vxxqv.github.io/donor-split-audit/examples/unresolved.json"
         )
         self.no_horizontal_overflow(page)
+
+    def test_release_verification_keyboard_steps_fit_mobile(self):
+        page = self.page(320, java_script_enabled=False, forced_colors="active")
+        self.assertTrue(page.goto(self.base_url + VERIFICATION_PATH).ok)
+        self.follow_skip_link(page)
+        example = page.get_by_role("link", name="Try a verified install")
+        example.focus()
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(self.base_url + VERIFICATION_PATH + "#example")
+        expect(page.get_by_role("heading", name="Try it with CellMeta Receipt v0.2.0")).to_be_focused()
+        for title, code in (("Windows PowerShell", "windows-commands"), ("Linux shell", "linux-commands")):
+            summary = page.get_by_text(title, exact=True)
+            summary.focus()
+            expect(summary).to_have_css("outline-style", "solid")
+            page.keyboard.press("Enter")
+            expect(page.locator("#" + code)).to_be_visible()
+            self.no_horizontal_overflow(page)
 
 
 if __name__ == "__main__":
