@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: https://vxxqv.github.io/sitemap.xml
