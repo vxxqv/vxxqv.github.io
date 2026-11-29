@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vxxqv.github.io/</loc></url>
+  <url><loc>https://vxxqv.github.io/guides/single-cell-handoff/</loc></url>
+  <url><loc>https://vxxqv.github.io/guides/receipt-review/</loc></url>
+  <url><loc>https://vxxqv.github.io/guides/release-verification/</loc></url>
+  <url><loc>https://vxxqv.github.io/openomicsbench/</loc></url>
+  <url><loc>https://vxxqv.github.io/openomicsbench/demo.html</loc></url>
+  <url><loc>https://vxxqv.github.io/openomicsbench/abundance.html</loc></url>
+  <url><loc>https://vxxqv.github.io/openomicsbench/assess.html</loc></url>
+  <url><loc>https://vxxqv.github.io/omics-design-audit/</loc></url>
+  <url><loc>https://vxxqv.github.io/hgnc-release-audit/</loc></url>
+  <url><loc>https://vxxqv.github.io/cellmeta-receipt/</loc></url>
+  <url><loc>https://vxxqv.github.io/counts-matrix-receipt/</loc></url>
+  <url><loc>https://vxxqv.github.io/donor-split-audit/</loc></url>
+  <url><loc>https://vxxqv.github.io/spatial-qc-ledger/</loc></url>
+</urlset>
