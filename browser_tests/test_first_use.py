@@ -112,7 +112,11 @@ class FirstUseTest(unittest.TestCase):
 
     def test_release_verification_keyboard_steps_fit_mobile(self):
         page = self.page(320, java_script_enabled=False, forced_colors="active")
-        self.assertTrue(page.goto(self.base_url + VERIFICATION_PATH).ok)
+        self.assertTrue(page.goto(self.base_url + "/").ok)
+        guide = page.locator("#workflow-index").get_by_role("link", name="Verify a tool download")
+        guide.focus()
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(self.base_url + VERIFICATION_PATH)
         self.follow_skip_link(page)
         example = page.get_by_role("link", name="Try a verified install")
         example.focus()
