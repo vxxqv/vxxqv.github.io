@@ -138,6 +138,14 @@
           <a href="https://github.com/vxxqv/vxxqv.github.io/blob/main/integrations/snakemake/handoff/README.md">Snakemake example and commands</a>
         </div>
       </div>
+      <div class="guide-ci" id="handoff-agent-skill">
+        <h3>Audit these exports in Codex or Claude Code</h3>
+        <p class="guide-copy">The standalone skill checks typed metadata, labelled counts, and the observation binding separately. Use the synthetic example first, then pass it the files your own workflow consumes.</p>
+        <div class="guide-links">
+          <a href="https://github.com/vxxqv/workflow-verification-skills/blob/v0.3.0/skills/audit-single-cell-handoff/SKILL.md">Read the handoff skill</a>
+          <a href="https://github.com/vxxqv/workflow-verification-skills/releases/download/v0.3.0/audit-single-cell-handoff.zip">Download the tested skill</a>
+        </div>
+      </div>
       <div class="guide-ci" id="captured-run">
         <h3>Inspect a captured comparison run</h3>
         <p class="guide-copy">The Process Run RO-Crate contains the exact synthetic exports, both observed receipts, tool versions, UTC timings, and checksums. The metadata check exited <code>0</code> and the count check exited <code>1</code> after finding four changed coordinates. Both checks produced valid results.</p>
