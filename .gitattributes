@@ -1,0 +1,9 @@
+# The saved receipts fingerprint these exact artifact bytes.
+guides/single-cell-handoff/files/examples/** -text whitespace=cr-at-eol
+guides/single-cell-handoff/files/examples/**/*.h5ad binary
+guides/single-cell-handoff/files/examples/**/*.rds binary
+guides/single-cell-handoff/files/*.md text eol=lf
+guides/single-cell-handoff/files/*.py text eol=lf
+guides/single-cell-handoff/files/*.R text eol=lf
+guides/single-cell-handoff/files/*.txt text eol=lf
+guides/single-cell-handoff/files/LICENSE text eol=lf

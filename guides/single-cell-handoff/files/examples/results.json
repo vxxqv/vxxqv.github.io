@@ -1,0 +1,43 @@
+{
+  "cases": {
+    "matched": {
+      "cellmetaExit": 0,
+      "countsExit": 0,
+      "expectedMetadataChanges": 1,
+      "unexpectedMetadataChanges": 0,
+      "changedCounts": 0
+    },
+    "metadata-drift": {
+      "cellmetaExit": 1,
+      "countsExit": 0,
+      "expectedMetadataChanges": 1,
+      "unexpectedMetadataChanges": 6,
+      "changedCounts": 0
+    },
+    "counts-drift": {
+      "cellmetaExit": 0,
+      "countsExit": 1,
+      "expectedMetadataChanges": 1,
+      "unexpectedMetadataChanges": 0,
+      "changedCounts": 4
+    }
+  },
+  "verifiedEnvironment": {
+    "Python": "3.14.0",
+    "pythonPackages": {
+      "anndata": "0.13.3.post0",
+      "h5py": "3.16.0",
+      "numpy": "2.5.0",
+      "pandas": "2.3.3",
+      "scipy": "1.17.1"
+    },
+    "rPackages": {
+      "R": "4.6.1",
+      "Matrix": "1.7.5",
+      "SummarizedExperiment": "1.42.0",
+      "jsonlite": "2.0.0"
+    },
+    "cellmetaCli": "cellmeta-receipt 0.1.0",
+    "countsCli": "v0.1.0"
+  }
+}
