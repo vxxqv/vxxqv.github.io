@@ -13,6 +13,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE_PATH = "/guides/single-cell-handoff/"
+REVIEW_PATH = "/guides/receipt-review/"
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -86,6 +87,22 @@ class FirstUseTest(unittest.TestCase):
         self.assertEqual(download.value.suggested_filename, "single-cell-handoff-fixture.zip")
         checksum = (ROOT / GUIDE_PATH.strip("/") / "SHA256SUMS.txt").read_text(encoding="ascii").split()[0]
         self.assertEqual(hashlib.sha256(download.value.path().read_bytes()).hexdigest(), checksum)
+
+    def test_receipt_review_keyboard_jump_in_forced_colors(self):
+        page = self.page(320, java_script_enabled=False, forced_colors="active")
+        self.assertTrue(page.goto(self.base_url + REVIEW_PATH).ok)
+        self.follow_skip_link(page)
+        expect(page.get_by_role("heading", name="When a receipt needs review", level=1)).to_be_visible()
+        jump = page.get_by_role("navigation", name="Receipt tools").get_by_role("link", name="Split assignments")
+        jump.focus()
+        expect(jump).to_have_css("outline-style", "solid")
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(self.base_url + REVIEW_PATH + "#donor")
+        expect(page.get_by_role("heading", name="Donor Split Audit")).to_be_focused()
+        expect(page.get_by_role("link", name="Missing fields on lines 14–16")).to_have_attribute(
+            "href", "https://vxxqv.github.io/donor-split-audit/examples/unresolved.json"
+        )
+        self.no_horizontal_overflow(page)
 
 
 if __name__ == "__main__":
