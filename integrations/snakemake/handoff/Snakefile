@@ -1,0 +1,34 @@
+import subprocess
+import sys
+from pathlib import Path
+
+
+RUNNER = str(Path(workflow.basedir).parents[1] / "nextflow/handoff/run_check.py")
+CHECKS = ["metadata", "counts"] + (["axis"] if config["binding"] else [])
+RESULT = config["output"] + "/{check}"
+
+
+rule all:
+    input:
+        expand(RESULT, check=CHECKS),
+
+
+rule receipt:
+    input:
+        baseline=config["baseline"],
+        candidate=config["candidate"],
+        policy=config["policy"],
+        runner=RUNNER,
+    output:
+        directory(RESULT),
+    wildcard_constraints:
+        check="metadata|counts|axis",
+    run:
+        command = [
+            sys.executable, input.runner, wildcards.check,
+            "--baseline", input.baseline, "--candidate", input.candidate,
+            "--policy", input.policy, "--output", output[0],
+        ]
+        if wildcards.check == "axis":
+            command += ["--binding", config["binding"]]
+        subprocess.run(command, check=True)
