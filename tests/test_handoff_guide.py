@@ -44,7 +44,8 @@ class HandoffGuideTest(unittest.TestCase):
         guide.feed((GUIDE / "index.html").read_text(encoding="utf-8"))
         route = "guides/single-cell-handoff/"
         guide_links = {link for link in portfolio.links if link.startswith(route)}
-        self.assertEqual(guide_links, {route, route + "#metadata-drift", route + "#counts-drift"})
+        self.assertEqual(guide_links, {route, route + "#metadata-drift", route + "#counts-drift",
+                                       route + "#observation-binding"})
         for link in guide_links:
             fragment = urlsplit(link).fragment
             if fragment:

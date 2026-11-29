@@ -11,6 +11,7 @@ class PortfolioPage(HTMLParser):
         super().__init__()
         self.ids = Counter()
         self.fragments = set()
+        self.links = set()
         self.stylesheets = set()
         self.images = {}
         self.has_title = False
@@ -20,6 +21,8 @@ class PortfolioPage(HTMLParser):
         if attributes.get("id"):
             self.ids[attributes["id"]] += 1
         href = attributes.get("href", "")
+        if tag == "a" and href:
+            self.links.add(href)
         if tag == "a" and href.startswith("#") and len(href) > 1:
             self.fragments.add(href[1:])
         if tag == "link" and attributes.get("rel") == "stylesheet":
@@ -50,3 +53,13 @@ class PortfolioTest(unittest.TestCase):
         source = "assets/openomicsbench-example.jpg"
         self.assertTrue(page.images.get(source))
         self.assertGreater((root / source).stat().st_size, 0)
+
+    def test_software_cards_use_latest_release_links(self):
+        root = Path(__file__).resolve().parents[1]
+        page = PortfolioPage()
+        page.feed((root / "index.html").read_text(encoding="utf-8"))
+        for tool in ("omics-design-audit", "hgnc-release-audit", "spatial-qc-ledger",
+                     "donor-split-audit", "cellmeta-receipt", "counts-matrix-receipt"):
+            with self.subTest(tool=tool):
+                prefix = f"https://github.com/vxxqv/{tool}/releases/"
+                self.assertEqual({link for link in page.links if link.startswith(prefix)}, {prefix + "latest"})
