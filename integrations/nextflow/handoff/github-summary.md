@@ -1,8 +1,8 @@
 # Handoff job summary
 
 After the workflow has published both checks, run the renderer from the repository checkout.
-It reads the two status records and verifies that a reported pass or finding has a matching
-receipt. The Markdown contains only the check labels, outcomes, and combined exit code.
+It reads the status records and verifies that a reported pass or finding has a matching
+receipt. The Markdown contains only check labels, outcomes, and the combined exit code.
 
 ```bash
 python3 integrations/nextflow/handoff/summarize.py handoff-output
@@ -20,6 +20,9 @@ its outputs. [GitHub Actions job summaries](https://docs.github.com/en/actions/r
       --output "$GITHUB_STEP_SUMMARY"
 ```
 
+If a Snakemake run used `--binding keyed` or `--binding positional`, pass the same
+option to the renderer. The table then includes the observation-axis check.
+
 ### Single-cell handoff
 
 | Check | Outcome |
@@ -29,8 +32,8 @@ its outputs. [GitHub Actions job summaries](https://docs.github.com/en/actions/r
 
 Overall **Findings** (exit `1`).
 
-Exit `0` means both checks passed. Exit `1` means at least one check completed
+Exit `0` means all requested checks passed. Exit `1` means at least one check completed
 with findings. Exit `2` means a tool reported an error, evidence was missing or
 inconsistent, or the requested summary file could not be written. Errors take
-precedence over findings. Use the full workflow gate for any additional checks
-your workflow requests.
+precedence over findings. The [Snakemake CI workflow](../../../.github/workflows/handoff-snakemake.yml)
+uses this renderer for its six synthetic cases.

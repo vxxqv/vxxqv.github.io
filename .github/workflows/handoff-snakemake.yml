@@ -10,6 +10,7 @@ on:
       - 'guides/single-cell-handoff/binding/**'
       - 'guides/single-cell-handoff/files/examples/**'
       - 'integrations/nextflow/handoff/run_check.py'
+      - 'integrations/nextflow/handoff/summarize.py'
       - 'integrations/snakemake/handoff/**'
   pull_request:
     branches: [main]
@@ -19,6 +20,7 @@ on:
       - 'guides/single-cell-handoff/binding/**'
       - 'guides/single-cell-handoff/files/examples/**'
       - 'integrations/nextflow/handoff/run_check.py'
+      - 'integrations/nextflow/handoff/summarize.py'
       - 'integrations/snakemake/handoff/**'
 
 permissions:
@@ -59,7 +61,9 @@ jobs:
           printf '%s\n' "$tools/bin" >> "$GITHUB_PATH"
       - name: Verify all six scheduler outcomes and retained receipts
         shell: bash
-        run: python -B integrations/snakemake/handoff/smoke.py --reports "$RUNNER_TEMP/handoff-snakemake-evidence"
+        run: |
+          python -B integrations/snakemake/handoff/smoke.py \
+            --reports "$RUNNER_TEMP/handoff-snakemake-evidence" --job-summary "$GITHUB_STEP_SUMMARY"
       - name: Save the synthetic receipts
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

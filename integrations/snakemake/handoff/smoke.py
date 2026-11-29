@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 GUIDE = HERE.parents[2] / "guides/single-cell-handoff"
 EXAMPLES = GUIDE / "files/examples"
 RUNNER = HERE.parents[1] / "nextflow/handoff/run_check.py"
+SUMMARY = RUNNER.with_name("summarize.py")
 EXPORT_FILES = ("metadata.json", "bundle.json", "matrix.mtx", "features.tsv", "observations.tsv")
 CASES = (
     ("matched", "matched", {"metadata": 0, "counts": 0}, None),
@@ -85,12 +86,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--task-only", action="store_true", help="Check the underlying tasks without Snakemake")
     parser.add_argument("--reports", type=Path, help="new directory to retain the reviewed JSON files")
+    parser.add_argument("--job-summary", type=Path, help="append synthetic case outcomes to a Markdown file")
     args = parser.parse_args()
     if args.reports:
         args.reports.mkdir()
     with TemporaryDirectory(prefix="handoff-qa-") as directory:
         for case in CASES:
             output = replay(Path(directory), *case, args.task_only)
+            if args.job_summary:
+                label, _, expected, binding = case
+                with args.job_summary.open("a", encoding="utf-8", newline="\n") as summary:
+                    summary.write(f"\n\n## {label}\n\n")
+                options = ["--binding", binding] if binding else []
+                execute([SUMMARY, output, "--output", args.job_summary, *options], max(expected.values()))
             if args.reports:
                 shutil.copytree(output, args.reports / case[0], ignore=shutil.ignore_patterns(".snakemake_timestamp"))
 

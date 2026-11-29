@@ -37,6 +37,8 @@ For the observation-axis gate, repeat with `--binding keyed` or `--binding posit
 
 The output contains `metadata/status.json` and `counts/status.json`, plus `axis/status.json` when requested. Each check that exits `0` or `1` saves its `receipt.json` beside the status. The missing-matrix case keeps the metadata receipt and records the count input error. The gate returns `2` for invalid input or execution errors, `1` for findings, and `0` when all requested checks pass.
 
+Use the [job summary renderer](../../nextflow/handoff/github-summary.md) to share just the check outcomes in CI. If you ran the observation-axis check, pass the same `--binding` value to the renderer.
+
 ## Reproduce all six outcomes
 
 ```bash
