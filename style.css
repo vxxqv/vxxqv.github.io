@@ -56,6 +56,13 @@ p { margin: .64rem 0 0; }
 .portfolio-section { margin: clamp(2.85rem, 6vw, 4.75rem) 0; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .55rem 1rem; }
 .section-heading a { font-size: .89rem; }
+.workflow-index { display: block; min-height: 0; margin-top: .8rem; padding: .55rem .7rem .32rem; border: 1px solid var(--line); border-radius: var(--radius); background: #eef2e8; }
+.workflow-index h3 { margin: 0 0 .3rem; color: var(--ink); font-family: system-ui, sans-serif; font-size: .88rem; font-weight: 680; letter-spacing: normal; }
+.workflow-index ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .12rem .62rem; list-style: none; margin: 0; padding: 0; }
+.workflow-index a { display: grid; align-content: center; gap: .06rem; min-height: 44px; padding: .25rem .18rem; line-height: 1.3; overflow-wrap: anywhere; }
+.workflow-index a span:first-child { text-decoration: underline; text-underline-offset: .17em; }
+.workflow-index a:hover { text-decoration: none; }
+.workflow-input { color: var(--muted); font-size: .73rem; font-weight: 450; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 1.05rem; }
 article { min-width: 0; padding: 1.13rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow-wrap: anywhere; }
 article p { color: var(--muted); }
@@ -77,6 +84,7 @@ footer span { margin-right: auto; }
 @media (min-width: 52rem) {
   .intro { grid-template-columns: minmax(0, .87fr) minmax(0, 1fr); }
   .featured { grid-template-columns: minmax(0, .92fr) minmax(0, 1.17fr); }
+  .workflow-index ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 31rem) {
