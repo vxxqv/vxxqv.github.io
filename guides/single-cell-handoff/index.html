@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Replay a synthetic AnnData-to-R handoff and check typed observation metadata and sparse counts with two reproducible receipts.">
+  <meta name="description" content="Replay a synthetic AnnData-to-R handoff and check typed metadata, sparse counts, and observation order.">
   <meta name="theme-color" content="#f7f6ef">
   <link rel="canonical" href="https://vxxqv.github.io/guides/single-cell-handoff/">
   <link rel="stylesheet" href="../../style.css">
@@ -21,7 +21,7 @@
   <main class="wrap handoff-guide" id="content" tabindex="-1">
     <div class="intro guide-intro">
       <h1>Audit a single-cell handoff</h1>
-      <p>Follow five synthetic observations from AnnData to R. Use two receipts to find out whether an export preserved the typed observation metadata and every sparse count.</p>
+      <p>Follow five synthetic observations from AnnData to R. Check typed metadata, every sparse count, and whether a consumer can safely attach metadata in row order.</p>
     </div>
 
     <section class="featured guide-download" aria-labelledby="download-heading">
@@ -89,9 +89,23 @@
       </table>
     </section>
 
+    <section class="portfolio-section" id="observation-binding" aria-labelledby="binding-heading">
+      <h2 id="binding-heading">Same observations, different order</h2>
+      <p class="guide-copy">The matched export passes both comparisons above. If a downstream step attaches the original metadata by row position, all five rows attach to the wrong observations. The first metadata row describes <code>O-B</code>, while the first observation in the exported matrix is <code>O-A</code>.</p>
+      <p class="guide-copy">With <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.2.0">CellMeta Receipt v0.2.0</a>, give <code>check-axis</code> the exact metadata and observation files that the downstream step will consume. Run these commands inside the extracted example folder.</p>
+      <pre><code>cellmeta-receipt check-axis examples/baseline/metadata.json examples/matched/observations.tsv --binding keyed</code></pre>
+      <pre><code>cellmeta-receipt check-axis examples/baseline/metadata.json examples/matched/observations.tsv --binding positional</code></pre>
+      <p class="guide-copy">A join by literal ID is compatible and exits <code>0</code>. Positional assignment exits <code>1</code> and shows the first mismatch. The command checks the declared binding and leaves both files as supplied.</p>
+      <div class="links">
+        <a href="binding/keyed.json">Keyed receipt</a>
+        <a href="binding/positional.json">Positional receipt</a>
+        <a href="https://vxxqv.github.io/cellmeta-receipt/#viewer">Open a receipt in the viewer</a>
+      </div>
+    </section>
+
     <section class="portfolio-section" id="run" aria-labelledby="run-heading">
       <h2 id="run-heading">Run both checks</h2>
-      <p class="guide-copy">Install <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.1.0">CellMeta Receipt v0.1.0</a> from its wheel and put the <a href="https://github.com/vxxqv/counts-matrix-receipt/releases/tag/v0.1.0">Counts Matrix Receipt v0.1.0</a> executable on your path. After extracting the example, run these commands inside the <code>single-cell-handoff</code> folder.</p>
+      <p class="guide-copy">Install <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.2.0">CellMeta Receipt v0.2.0</a> from its wheel and put the <a href="https://github.com/vxxqv/counts-matrix-receipt/releases/tag/v0.2.0">Counts Matrix Receipt v0.2.0</a> executable on your path. After extracting the example, run these commands inside the <code>single-cell-handoff</code> folder.</p>
       <pre><code>cellmeta-receipt check examples/baseline/metadata.json examples/matched/metadata.json --policy examples/allow-row-reorder.json</code></pre>
       <pre><code>counts-matrix-receipt compare --baseline examples/baseline/bundle.json --candidate examples/matched/bundle.json --format json</code></pre>
       <p class="guide-copy">Repeat with <code>metadata-drift</code> and then <code>counts-drift</code> in place of <code>matched</code>. Exit <code>1</code> reports a comparison with findings. Exit <code>2</code> means invalid input or an execution error. A workflow that requires both to agree should proceed only when both commands exit <code>0</code>.</p>
@@ -102,8 +116,8 @@
       </div>
       <div class="guide-ci">
         <h3>Run the checks in CI</h3>
-        <p class="guide-copy">The portfolio workflow verifies the SHA-256 of CellMeta Receipt v0.1.0 and Counts Matrix Receipt v0.2.0 before running them. It requires the exact reviewed receipts and exit pairs <code>(0, 0)</code>, <code>(1, 0)</code>, and <code>(0, 1)</code>. Each intentional failure proves that one check can catch drift while the other passes.</p>
-        <p class="guide-copy">A successful run on <code>main</code> saves only the six reviewed synthetic JSON receipts. Pull requests run the checks without uploading receipts.</p>
+        <p class="guide-copy">The workflow verifies the SHA-256 of CellMeta Receipt v0.2.0 and Counts Matrix Receipt v0.2.0 before running them. It requires the reviewed exit pairs <code>(0, 0)</code>, <code>(1, 0)</code>, and <code>(0, 1)</code>, plus the expected keyed pass and positional failure.</p>
+        <p class="guide-copy">A successful run on <code>main</code> saves eight reviewed synthetic JSON receipts. Pull requests run the checks without uploading receipts.</p>
         <div class="links">
           <a href="https://github.com/vxxqv/vxxqv.github.io/blob/main/.github/workflows/handoff-receipts.yml">Workflow example</a>
           <a href="https://github.com/vxxqv/vxxqv.github.io/blob/main/scripts/check_handoff_receipts.py">Standard-library replay script</a>

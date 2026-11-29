@@ -109,3 +109,24 @@ class HandoffGuideTest(unittest.TestCase):
                     manifest = json.loads((directory / "bundle.json").read_bytes())
                     for source, evidence in counts[side]["sources"].items():
                         self.assertEqual(evidence["sha256"], sha256((directory / manifest[source]).read_bytes()).hexdigest())
+
+    def test_identical_observation_rosters_can_still_misalign_by_position(self):
+        examples = GUIDE / "files" / "examples"
+        metadata = (examples / "baseline" / "metadata.json").read_bytes()
+        axis = (examples / "matched" / "observations.tsv").read_bytes()
+        metadata_ids = [row["id"] for row in json.loads(metadata)["observations"]]
+        axis_ids = axis.decode("utf-8").splitlines()
+        self.assertEqual(set(metadata_ids), set(axis_ids))
+        self.assertEqual(sum(left != right for left, right in zip(metadata_ids, axis_ids, strict=True)), 5)
+
+        for binding, compatible in (("keyed", True), ("positional", False)):
+            with self.subTest(binding=binding):
+                report = json.loads((GUIDE / "binding" / f"{binding}.json").read_bytes())
+                self.assertEqual(report["binding"], binding)
+                self.assertIs(report["compatible"], compatible)
+                self.assertEqual(report["inputs"]["metadata"]["snapshotSHA256"], sha256(metadata).hexdigest())
+                self.assertEqual(report["inputs"]["axisSHA256"], sha256(axis).hexdigest())
+                witness, = report["details"]
+                self.assertEqual(witness["sharedPosition"], 1)
+                self.assertEqual(witness["metadataObservation"], metadata_ids[0])
+                self.assertEqual(witness["axisObservation"], axis_ids[0])
