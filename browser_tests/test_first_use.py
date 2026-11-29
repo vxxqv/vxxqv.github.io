@@ -94,6 +94,35 @@ class FirstUseTest(unittest.TestCase):
         expect(page.get_by_role("heading", name="Find a research tool by task")).to_be_in_viewport()
         self.no_horizontal_overflow(page)
 
+    def test_research_tool_choices_show_worked_examples_without_javascript(self):
+        page = self.page(320, java_script_enabled=False, forced_colors="active")
+        self.assertTrue(page.goto(self.base_url + "/#workflow-index").ok)
+        index = page.get_by_role("navigation", name="Find a research tool by task")
+        expect(index.get_by_text("no installation or files needed", exact=False)).to_be_visible()
+        choices = (
+            ("Check a model contrast", "Condition and batch", "Design and contrast CSVs", "omics-design-audit/#demo"),
+            ("Compare HGNC releases", "approved gene symbol", "Results TSV", "hgnc-release-audit/#viewer"),
+            ("Trace missing spots", "four-stage QC run", "roster TSVs", "spatial-qc-ledger/#ledger"),
+            ("Check split overlap", "training and test sets", "Split assignment TSV", "donor-split-audit/#viewer"),
+        )
+        page.get_by_role("link", name="Software", exact=True).press("Enter")
+        page.keyboard.press("Tab")
+        software = page.get_by_role("region", name="Software and simulations")
+        expect(software.get_by_role("link", name="Developer tools")).to_be_focused()
+        page.keyboard.press("Tab")
+        for name, sample, inputs, path in choices:
+            with self.subTest(tool=name):
+                link = index.get_by_role("link", name=name, exact=False)
+                expect(link).to_be_focused()
+                expect(link).to_have_css("outline-style", "solid")
+                expect(link).to_contain_text(sample)
+                expect(link).to_contain_text(inputs)
+                expect(link).to_have_attribute("href", "https://vxxqv.github.io/" + path)
+                self.assertGreaterEqual(link.bounding_box()["height"], 44)
+            page.keyboard.press("Tab")
+        expect(index.get_by_role("link", name="Worked single-cell example")).to_be_focused()
+        self.no_horizontal_overflow(page)
+
     def test_guide_download_matches_published_manifest_without_javascript(self):
         page = self.page(1280, java_script_enabled=False, forced_colors="active")
         self.assertTrue(page.goto(self.base_url + GUIDE_PATH).ok)
