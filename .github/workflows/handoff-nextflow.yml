@@ -1,0 +1,76 @@
+name: Nextflow single-cell handoff
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/handoff-nextflow.yml'
+      - '.gitattributes'
+      - 'guides/single-cell-handoff/files/examples/**'
+      - 'integrations/nextflow/handoff/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/handoff-nextflow.yml'
+      - '.gitattributes'
+      - 'guides/single-cell-handoff/files/examples/**'
+      - 'integrations/nextflow/handoff/**'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      NXF_SYNTAX_PARSER: v2
+      NXF_OFFLINE: 'true'
+      NXF_ANSI_LOG: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify and install the four release assets
+        shell: bash
+        run: |
+          tools=$(mktemp -d "$RUNNER_TEMP/handoff-nextflow.XXXXXXXX")
+          mkdir "$tools/bin" "$tools/java" "$tools/nextflow-home"
+
+          download_verified() {
+            local url=$1 digest=$2 output=$3
+            curl --fail --silent --show-error --location --retry 3 \
+              --proto '=https' --proto-redir '=https' --output "$output" "$url"
+            printf '%s  %s\n' "$digest" "$output" | sha256sum --check --strict
+          }
+
+          wheel="$tools/cellmeta_receipt-0.2.0-py3-none-any.whl"
+          download_verified \
+            'https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.0/cellmeta_receipt-0.2.0-py3-none-any.whl' \
+            'e163ee6031d5672ae856f00c3c8edfb986b0d2d3944222d1f5bed60946b135a7' "$wheel"
+          download_verified \
+            'https://github.com/vxxqv/counts-matrix-receipt/releases/download/v0.3.0/counts-matrix-receipt-v0.3.0-linux-amd64.tar.gz' \
+            'c2ae5bff7237c63ec59fb4a69d89ab195c62c36e97d7c8f05dd09a74c0acacab' "$tools/counts.tar.gz"
+          download_verified \
+            'https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz' \
+            '18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0' "$tools/java.tar.gz"
+          download_verified \
+            'https://github.com/nextflow-io/nextflow/releases/download/v26.10.7/nextflow-26.10.7-dist' \
+            'c54cd4b7be058e8954180b378a8efa6d61085bc433d7d9b06ec2cad2ad6580a6' "$tools/bin/nextflow"
+
+          python -m pip install --disable-pip-version-check --no-index --no-deps "$wheel"
+          tar -xzf "$tools/java.tar.gz" --strip-components=1 -C "$tools/java"
+          tar -xzf "$tools/counts.tar.gz" -C "$tools/bin" counts-matrix-receipt
+          chmod +x "$tools/bin/nextflow" "$tools/bin/counts-matrix-receipt"
+          printf 'JAVA_HOME=%s\nNXF_HOME=%s\n' "$tools/java" "$tools/nextflow-home" >> "$GITHUB_ENV"
+          printf '%s\n' "$tools/java/bin" "$tools/bin" >> "$GITHUB_PATH"
+
+      - name: Verify all four gate outcomes and retained receipts
+        shell: bash
+        run: |
+          nextflow lint integrations/nextflow/handoff/main.nf
+          python -B integrations/nextflow/handoff/smoke.py
