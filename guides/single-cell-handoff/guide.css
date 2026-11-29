@@ -15,6 +15,7 @@
 .guide-checksum strong { color: var(--feature-ink); }
 .guide-checksum code { font-size: .95em; }
 .handoff-guide .guide-copy { max-width: 72ch; color: var(--muted); }
+.guide-ci { margin-top: 1.35rem; }
 .handoff-guide code { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; }
 .handoff-guide pre {
   max-width: 72ch;
