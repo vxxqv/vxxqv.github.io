@@ -90,7 +90,12 @@ class FirstUseTest(unittest.TestCase):
 
     def test_receipt_review_keyboard_jump_in_forced_colors(self):
         page = self.page(320, java_script_enabled=False, forced_colors="active")
-        self.assertTrue(page.goto(self.base_url + REVIEW_PATH).ok)
+        self.assertTrue(page.goto(self.base_url + "/").ok)
+        index = page.locator("#workflow-index")
+        guide = index.get_by_role("link", name="When a receipt needs review")
+        guide.focus()
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(self.base_url + REVIEW_PATH)
         self.follow_skip_link(page)
         expect(page.get_by_role("heading", name="When a receipt needs review", level=1)).to_be_visible()
         jump = page.get_by_role("navigation", name="Receipt tools").get_by_role("link", name="Split assignments")
