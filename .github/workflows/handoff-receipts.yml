@@ -1,0 +1,66 @@
+name: Synthetic handoff receipts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/handoff-receipts.yml'
+      - 'scripts/check_handoff_receipts.py'
+      - 'guides/single-cell-handoff/files/examples/**'
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/handoff-receipts.yml'
+      - 'scripts/check_handoff_receipts.py'
+      - 'guides/single-cell-handoff/files/examples/**'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify and install the released tools
+        shell: bash
+        run: |
+          tool_dir="$RUNNER_TEMP/handoff-tools"
+          mkdir -p "$tool_dir"
+          cd "$tool_dir"
+          wheel=cellmeta_receipt-0.1.0-py3-none-any.whl
+          archive=counts-matrix-receipt-v0.2.0-linux-amd64.tar.gz
+          curl --fail --silent --show-error --location --retry 3 --output "$wheel" "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.1.0/$wheel"
+          curl --fail --silent --show-error --location --retry 3 --output "$archive" "https://github.com/vxxqv/counts-matrix-receipt/releases/download/v0.2.0/$archive"
+          printf '%s  %s\n' 71bc075410135501c6c53953e0670ac7b900330c44f9ee61961082ccbe110049 "$wheel" \
+            7d40d9300eb84e3363af7551cfb8516ac2b0ae778b688ebc9d8aab685a84f817 "$archive" | sha256sum --check --strict
+          python -m pip install --disable-pip-version-check --no-deps --no-index "$wheel"
+          tar -xzf "$archive" counts-matrix-receipt
+          chmod +x counts-matrix-receipt
+      - name: Check the two tools against all reviewed outcomes
+        shell: bash
+        run: |
+          python -B scripts/check_handoff_receipts.py \
+            --counts-cli "$RUNNER_TEMP/handoff-tools/counts-matrix-receipt" \
+            --output "$RUNNER_TEMP/handoff-receipts"
+      - name: Save the reviewed synthetic receipts
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: synthetic-handoff-receipts
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/handoff-receipts/matched-metadata-receipt.json
+            ${{ runner.temp }}/handoff-receipts/matched-counts-receipt.json
+            ${{ runner.temp }}/handoff-receipts/metadata-drift-metadata-receipt.json
+            ${{ runner.temp }}/handoff-receipts/metadata-drift-counts-receipt.json
+            ${{ runner.temp }}/handoff-receipts/counts-drift-metadata-receipt.json
+            ${{ runner.temp }}/handoff-receipts/counts-drift-counts-receipt.json
