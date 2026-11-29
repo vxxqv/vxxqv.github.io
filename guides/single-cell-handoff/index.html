@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Replay a synthetic AnnData-to-R handoff and check typed observation metadata and sparse counts with two reproducible receipts.">
+  <meta name="theme-color" content="#f7f6ef">
+  <link rel="canonical" href="https://vxxqv.github.io/guides/single-cell-handoff/">
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="guide.css">
+  <title>Audit a single-cell handoff | Vivaan Patni</title>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header><nav class="wrap" aria-label="Portfolio navigation">
+    <a class="brand" href="../../">Vivaan Patni</a>
+    <a href="../../#workflow-index">Research toolkit</a>
+    <a href="#run">Run the checks</a>
+    <a href="#rebuild">Rebuild the example</a>
+  </nav></header>
+  <main class="wrap handoff-guide" id="content" tabindex="-1">
+    <div class="intro guide-intro">
+      <h1>Audit a single-cell handoff</h1>
+      <p>Follow five synthetic observations from AnnData to R. Use two receipts to find out whether an export preserved the typed observation metadata and every sparse count.</p>
+    </div>
+
+    <section class="featured guide-download" aria-labelledby="download-heading">
+      <div>
+        <h2 id="download-heading">Replay the worked example</h2>
+        <p>The ZIP includes native objects, ordered axis files, all six receipts, and scripts to regenerate the fixture.</p>
+        <div class="featured-actions">
+          <a class="primary-link" href="single-cell-handoff-fixture.zip" download>Download the synthetic example <span aria-hidden="true">↓</span></a>
+          <span class="demo-note">ZIP · 76 KiB</span>
+        </div>
+      </div>
+      <div class="guide-checksum">
+        <strong>SHA-256</strong>
+        <code>702860128cdece0da6a600b7459eea3681316213abc2e827b51d315817562393</code>
+        <a href="SHA256SUMS.txt" download>Download checksum file</a>
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="cases" aria-labelledby="cases-heading">
+      <h2 id="cases-heading">Three exports, two checks</h2>
+      <p class="guide-copy">The source has three features and five observations. The Python writer creates a native AnnData object and a separate Matrix Market bundle. R builds typed candidates, reorders both axes, then writes each sparse bundle with observations in rows. Each metadata receipt records one expected observation reorder under the supplied policy.</p>
+      <div class="grid">
+        <article aria-labelledby="matched-heading">
+          <h3 id="matched-heading">Matched handoff</h3>
+          <p>Transpose and reorder preserve the labeled counts and typed metadata. Both checks exit <code>0</code>.</p>
+          <div class="links">
+            <a href="files/examples/matched/metadata-receipt.json" aria-label="Metadata receipt for the matched handoff">Metadata receipt</a>
+            <a href="files/examples/matched/counts-receipt.json" aria-label="Count receipt for the matched handoff">Count receipt</a>
+          </div>
+        </article>
+        <article id="metadata-drift" aria-labelledby="metadata-heading">
+          <h3 id="metadata-heading">Metadata drift</h3>
+          <p>Donor codes become integers. At <code>O-B</code>, <code>"001"</code> becomes <code>1</code>. The metadata check finds one type change and five value changes. Counts agree.</p>
+          <div class="links">
+            <a href="files/examples/metadata-drift/metadata-receipt.json" aria-label="Metadata receipt for the metadata-drift handoff">Metadata receipt</a>
+            <a href="files/examples/metadata-drift/counts-receipt.json" aria-label="Count receipt for the metadata-drift handoff">Count receipt</a>
+          </div>
+        </article>
+        <article id="counts-drift" aria-labelledby="counts-heading">
+          <h3 id="counts-heading">Count drift</h3>
+          <p>Four counts change while the typed metadata, every row and column total, and the nonzero count agree.</p>
+          <div class="links">
+            <a href="files/examples/counts-drift/metadata-receipt.json" aria-label="Metadata receipt for the count-drift handoff">Metadata receipt</a>
+            <a href="files/examples/counts-drift/counts-receipt.json" aria-label="Count receipt for the count-drift handoff">Count receipt</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="changed-counts" aria-labelledby="changed-heading">
+      <h2 id="changed-heading">Where four counts changed</h2>
+      <p class="guide-copy">The count receipt aligns values by feature and observation ID. Here, each gain is balanced by a loss in both directions. Every other count stays the same.</p>
+      <table class="guide-table">
+        <caption>Changed block, before → after</caption>
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col"><code>O-B</code></th><th scope="col"><code>O-D</code></th><th scope="col">Row total</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><code>001</code></th><td>1 → 2</td><td>6 → 5</td><td>7 → 7</td></tr>
+          <tr><th scope="row"><code>F-001</code></th><td>5 → 4</td><td>2 → 3</td><td>7 → 7</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Column total</th><td>6 → 6</td><td>8 → 8</td><td></td></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section class="portfolio-section" id="run" aria-labelledby="run-heading">
+      <h2 id="run-heading">Run both checks</h2>
+      <p class="guide-copy">Install <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.1.0">CellMeta Receipt v0.1.0</a> from its wheel and put the <a href="https://github.com/vxxqv/counts-matrix-receipt/releases/tag/v0.1.0">Counts Matrix Receipt v0.1.0</a> executable on your path. After extracting the example, run these commands inside the <code>single-cell-handoff</code> folder.</p>
+      <pre><code>cellmeta-receipt check examples/baseline/metadata.json examples/matched/metadata.json --policy examples/allow-row-reorder.json</code></pre>
+      <pre><code>counts-matrix-receipt compare --baseline examples/baseline/bundle.json --candidate examples/matched/bundle.json --format json</code></pre>
+      <p class="guide-copy">Repeat with <code>metadata-drift</code> and then <code>counts-drift</code> in place of <code>matched</code>. Exit <code>1</code> reports a comparison with findings. Exit <code>2</code> means invalid input or an execution error. A workflow that requires both to agree should proceed only when both commands exit <code>0</code>.</p>
+      <div class="links">
+        <a href="files/examples/baseline/metadata.json">Source metadata snapshot</a>
+        <a href="files/examples/baseline/bundle.json">Source count manifest</a>
+        <a href="files/examples/allow-row-reorder.json">Expected reorder policy</a>
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="rebuild" aria-labelledby="rebuild-heading">
+      <h2 id="rebuild-heading">Rebuild the fixture</h2>
+      <p class="guide-copy">The verified run used Python 3.14.0, AnnData 0.13.3.post0 and SciPy 1.17.1 to write the source. R 4.6.1, Matrix 1.7.5 and SummarizedExperiment 1.42.0 wrote the candidates. The scripts read each native object back, verify the count totals, and check that both metadata and sparse sidecars identify the same observations. A fresh replay reproduced all six CLI outcomes.</p>
+      <div class="links">
+        <a href="files/README.md">Regeneration instructions</a>
+        <a href="files/examples/results.json">Verified environment and outcomes</a>
+        <a href="files/LICENSE">MIT license for tutorial and synthetic files</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <span>Vivaan Patni</span>
+    <a href="../../#workflow-index">Research toolkit</a>
+    <a href="https://github.com/vxxqv/vxxqv.github.io/tree/main/guides/single-cell-handoff">Guide source on GitHub</a>
+  </div></footer>
+</body>
+</html>

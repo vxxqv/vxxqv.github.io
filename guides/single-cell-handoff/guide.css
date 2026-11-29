@@ -1,0 +1,52 @@
+.handoff-guide .guide-intro { grid-template-columns: minmax(0, 1fr); }
+.guide-intro h1 { max-width: 17ch; }
+.handoff-guide .guide-download { grid-template-columns: minmax(0, 1fr); }
+.guide-checksum {
+  display: grid;
+  gap: .35rem;
+  justify-items: start;
+  padding: .75rem .9rem;
+  border: 1px solid #739183;
+  border-radius: var(--radius);
+  color: var(--feature-muted);
+  font-size: .83rem;
+  overflow-wrap: anywhere;
+}
+.guide-checksum strong { color: var(--feature-ink); }
+.guide-checksum code { font-size: .95em; }
+.handoff-guide .guide-copy { max-width: 72ch; color: var(--muted); }
+.handoff-guide code { font-family: ui-monospace, Consolas, "Liberation Mono", monospace; }
+.handoff-guide pre {
+  max-width: 72ch;
+  margin: 1rem 0 .65rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--ink);
+  font-size: .88rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guide-table {
+  width: 100%;
+  max-width: 39rem;
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums;
+}
+.guide-table caption { margin-bottom: .45rem; color: var(--muted); text-align: left; font-size: .84rem; }
+.guide-table th, .guide-table td { padding: .55rem .65rem; text-align: left; border-bottom: 1px solid var(--line); }
+.guide-table thead, .guide-table tfoot { background: #eef2e8; }
+
+@media (min-width: 52rem) {
+  .handoff-guide .guide-download { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+}
+@media (max-width: 31rem) {
+  .guide-intro h1 { font-size: 2.6rem; }
+  .guide-table th, .guide-table td { padding-inline: .35rem; }
+  .guide-table { font-size: .8rem; }
+}
