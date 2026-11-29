@@ -63,6 +63,9 @@ p { margin: .64rem 0 0; }
 .workflow-index a span:first-child { text-decoration: underline; text-underline-offset: .17em; }
 .workflow-index a:hover { text-decoration: none; }
 .workflow-input { color: var(--muted); font-size: .73rem; font-weight: 450; }
+.workflow-handoff { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .3rem; margin-top: .23rem; border-top: 1px solid var(--line); }
+.workflow-handoff strong { color: var(--muted); font-size: .73rem; font-weight: 650; }
+.workflow-handoff a { padding-inline: .1rem; text-decoration: underline; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; margin-top: 1.05rem; }
 article { min-width: 0; padding: 1.13rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); overflow-wrap: anywhere; }
 article p { color: var(--muted); }
