@@ -7,6 +7,10 @@ on:
     paths:
       - '.github/workflows/handoff-receipts.yml'
       - 'scripts/check_handoff_receipts.py'
+      - 'scripts/capture_handoff_crate.py'
+      - 'tests/test_handoff_run_crate.py'
+      - 'guides/single-cell-handoff/count-drift-process-run.zip'
+      - 'guides/single-cell-handoff/process-run-SHA256.txt'
       - 'guides/single-cell-handoff/files/examples/**'
       - 'guides/single-cell-handoff/binding/**'
   pull_request:
@@ -14,6 +18,10 @@ on:
     paths:
       - '.github/workflows/handoff-receipts.yml'
       - 'scripts/check_handoff_receipts.py'
+      - 'scripts/capture_handoff_crate.py'
+      - 'tests/test_handoff_run_crate.py'
+      - 'guides/single-cell-handoff/count-drift-process-run.zip'
+      - 'guides/single-cell-handoff/process-run-SHA256.txt'
       - 'guides/single-cell-handoff/files/examples/**'
       - 'guides/single-cell-handoff/binding/**'
 
@@ -52,6 +60,16 @@ jobs:
           python -B scripts/check_handoff_receipts.py \
             --counts-cli "$RUNNER_TEMP/handoff-tools/counts-matrix-receipt" \
             --output "$RUNNER_TEMP/handoff-receipts"
+      - name: Capture each synthetic comparison run
+        shell: bash
+        run: |
+          output="$RUNNER_TEMP/handoff-crates"
+          mkdir "$output"
+          for scenario in matched metadata-drift counts-drift; do
+            python -B scripts/capture_handoff_crate.py --scenario "$scenario" \
+              --counts-cli "$RUNNER_TEMP/handoff-tools/counts-matrix-receipt" --output "$output/$scenario.zip"
+          done
+          HANDOFF_CRATE_TEST_DIR="$output" python -B -m unittest discover -s tests -p test_handoff_run_crate.py -v
       - name: Save the reviewed synthetic receipts
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -68,3 +86,14 @@ jobs:
             ${{ runner.temp }}/handoff-receipts/counts-drift-counts-receipt.json
             ${{ runner.temp }}/handoff-receipts/axis-keyed-receipt.json
             ${{ runner.temp }}/handoff-receipts/axis-positional-receipt.json
+      - name: Save observed synthetic run crates
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: synthetic-handoff-process-runs
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/handoff-crates/matched.zip
+            ${{ runner.temp }}/handoff-crates/metadata-drift.zip
+            ${{ runner.temp }}/handoff-crates/counts-drift.zip
