@@ -8,12 +8,14 @@ on:
       - '.github/workflows/handoff-receipts.yml'
       - 'scripts/check_handoff_receipts.py'
       - 'guides/single-cell-handoff/files/examples/**'
+      - 'guides/single-cell-handoff/binding/**'
   pull_request:
     branches: [main]
     paths:
       - '.github/workflows/handoff-receipts.yml'
       - 'scripts/check_handoff_receipts.py'
       - 'guides/single-cell-handoff/files/examples/**'
+      - 'guides/single-cell-handoff/binding/**'
 
 permissions:
   contents: read
@@ -35,11 +37,11 @@ jobs:
           tool_dir="$RUNNER_TEMP/handoff-tools"
           mkdir -p "$tool_dir"
           cd "$tool_dir"
-          wheel=cellmeta_receipt-0.1.0-py3-none-any.whl
+          wheel=cellmeta_receipt-0.2.0-py3-none-any.whl
           archive=counts-matrix-receipt-v0.2.0-linux-amd64.tar.gz
-          curl --fail --silent --show-error --location --retry 3 --output "$wheel" "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.1.0/$wheel"
+          curl --fail --silent --show-error --location --retry 3 --output "$wheel" "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.0/$wheel"
           curl --fail --silent --show-error --location --retry 3 --output "$archive" "https://github.com/vxxqv/counts-matrix-receipt/releases/download/v0.2.0/$archive"
-          printf '%s  %s\n' 71bc075410135501c6c53953e0670ac7b900330c44f9ee61961082ccbe110049 "$wheel" \
+          printf '%s  %s\n' e163ee6031d5672ae856f00c3c8edfb986b0d2d3944222d1f5bed60946b135a7 "$wheel" \
             7d40d9300eb84e3363af7551cfb8516ac2b0ae778b688ebc9d8aab685a84f817 "$archive" | sha256sum --check --strict
           python -m pip install --disable-pip-version-check --no-deps --no-index "$wheel"
           tar -xzf "$archive" counts-matrix-receipt
@@ -64,3 +66,5 @@ jobs:
             ${{ runner.temp }}/handoff-receipts/metadata-drift-counts-receipt.json
             ${{ runner.temp }}/handoff-receipts/counts-drift-metadata-receipt.json
             ${{ runner.temp }}/handoff-receipts/counts-drift-counts-receipt.json
+            ${{ runner.temp }}/handoff-receipts/axis-keyed-receipt.json
+            ${{ runner.temp }}/handoff-receipts/axis-positional-receipt.json

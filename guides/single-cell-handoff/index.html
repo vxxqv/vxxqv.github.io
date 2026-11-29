@@ -116,8 +116,8 @@
       </div>
       <div class="guide-ci">
         <h3>Run the checks in CI</h3>
-        <p class="guide-copy">The portfolio workflow verifies the SHA-256 of CellMeta Receipt v0.1.0 and Counts Matrix Receipt v0.2.0 before running them. It requires the exact reviewed receipts and exit pairs <code>(0, 0)</code>, <code>(1, 0)</code>, and <code>(0, 1)</code>. Each intentional failure proves that one check can catch drift while the other passes.</p>
-        <p class="guide-copy">A successful run on <code>main</code> saves only the six reviewed synthetic JSON receipts. Pull requests run the checks without uploading receipts.</p>
+        <p class="guide-copy">The workflow verifies the SHA-256 of CellMeta Receipt v0.2.0 and Counts Matrix Receipt v0.2.0 before running them. It requires the reviewed exit pairs <code>(0, 0)</code>, <code>(1, 0)</code>, and <code>(0, 1)</code>, plus the expected keyed pass and positional failure.</p>
+        <p class="guide-copy">A successful run on <code>main</code> saves eight reviewed synthetic JSON receipts. Pull requests run the checks without uploading receipts.</p>
         <div class="links">
           <a href="https://github.com/vxxqv/vxxqv.github.io/blob/main/.github/workflows/handoff-receipts.yml">Workflow example</a>
           <a href="https://github.com/vxxqv/vxxqv.github.io/blob/main/scripts/check_handoff_receipts.py">Standard-library replay script</a>
