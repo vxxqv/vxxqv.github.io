@@ -12,6 +12,7 @@ class PortfolioPage(HTMLParser):
         self.ids = Counter()
         self.fragments = set()
         self.stylesheets = set()
+        self.images = {}
         self.has_title = False
 
     def handle_starttag(self, tag, attrs):
@@ -23,6 +24,8 @@ class PortfolioPage(HTMLParser):
             self.fragments.add(href[1:])
         if tag == "link" and attributes.get("rel") == "stylesheet":
             self.stylesheets.add(href)
+        if tag == "img" and attributes.get("src"):
+            self.images[attributes["src"]] = attributes.get("alt", "")
         if tag == "title":
             self.has_title = True
 
@@ -39,3 +42,11 @@ class PortfolioTest(unittest.TestCase):
         for fragment in page.fragments:
             with self.subTest(fragment=fragment):
                 self.assertEqual(page.ids[fragment], 1)
+
+    def test_benchmark_preview_has_an_image_and_alt_text(self):
+        root = Path(__file__).resolve().parents[1]
+        page = PortfolioPage()
+        page.feed((root / "index.html").read_text(encoding="utf-8"))
+        source = "assets/openomicsbench-example.jpg"
+        self.assertTrue(page.images.get(source))
+        self.assertGreater((root / source).stat().st_size, 0)
