@@ -160,7 +160,7 @@ class FirstUseTest(unittest.TestCase):
     def test_release_verification_keyboard_steps_fit_mobile(self):
         page = self.page(320, java_script_enabled=False, forced_colors="active")
         self.assertTrue(page.goto(self.base_url + "/").ok)
-        guide = page.locator("#workflow-index").get_by_role("link", name="Verify a tool download")
+        guide = page.locator("#workflow-index").get_by_role("link", name="Verify or cite a tool release")
         guide.focus()
         page.keyboard.press("Enter")
         expect(page).to_have_url(self.base_url + VERIFICATION_PATH)
@@ -177,6 +177,19 @@ class FirstUseTest(unittest.TestCase):
             page.keyboard.press("Enter")
             expect(page.locator("#" + code)).to_be_visible()
             self.no_horizontal_overflow(page)
+
+    def test_version_citation_follows_install_links_in_the_keyboard_order(self):
+        page = self.page(320, java_script_enabled=False, forced_colors="active")
+        self.assertTrue(page.goto(self.base_url + VERIFICATION_PATH).ok)
+        page.get_by_role("link", name="Find a release or citation").press("Enter")
+        expect(page.get_by_role("heading", name="Download and citation links")).to_be_focused()
+        for label in ("Omics Design Audit release assets", "Install Omics Design Audit", "Cite v0.2.0 of Omics Design Audit"):
+            page.keyboard.press("Tab")
+            expect(page.get_by_role("link", name=label, exact=True)).to_be_focused()
+        citation = page.get_by_role("link", name="Cite v0.2.0 of Omics Design Audit", exact=True)
+        expect(citation).to_have_attribute("href", "https://doi.org/10.5281/zenodo.24664339")
+        expect(citation).to_have_css("outline-style", "solid")
+        self.no_horizontal_overflow(page)
 
 
 if __name__ == "__main__":
