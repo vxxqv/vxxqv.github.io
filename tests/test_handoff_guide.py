@@ -1,9 +1,11 @@
 """Verify the guide links, reproducible ZIP, and receipt evidence offline."""
 
+from collections import defaultdict
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 from shutil import copytree
 from tempfile import TemporaryDirectory
 import unittest
@@ -15,6 +17,26 @@ from scripts.build_handoff_archive import ARCHIVE, build, source_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "guides" / "single-cell-handoff"
+
+
+def labeled_example_counts(directory):
+    """Read only the tiny integer coordinate fixtures shipped with this guide."""
+    manifest = json.loads((directory / "bundle.json").read_bytes())
+    features = (directory / manifest["features"]).read_text(encoding="utf-8").splitlines()
+    observations = (directory / manifest["observations"]).read_text(encoding="utf-8").splitlines()
+    lines = (directory / manifest["matrix"]).read_text(encoding="utf-8").splitlines()
+    if lines[0] != "%%MatrixMarket matrix coordinate integer general":
+        raise ValueError("expected an integer coordinate fixture")
+
+    counts = defaultdict(int)
+    transposed = manifest["orientation"] == "observation-by-feature"
+    _, *entries = [line for line in lines[1:] if line and not line.startswith("%")]
+    for line in entries:
+        row, column, count = map(int, line.split())
+        if transposed:
+            row, column = column, row
+        counts[features[row - 1], observations[column - 1]] += count
+    return features, observations, counts
 
 
 class LinkInventory(HTMLParser):
@@ -37,6 +59,35 @@ class LinkInventory(HTMLParser):
 
 
 class HandoffGuideTest(unittest.TestCase):
+    def test_browser_replay_reproduces_the_archived_counts_and_order(self):
+        html = (GUIDE / "index.html").read_text(encoding="utf-8")
+        match = re.search(r'<script type="application/json" id="handoff-replay-data">(.*?)</script>', html, re.DOTALL)
+        self.assertIsNotNone(match)
+        replay = json.loads(match[1])
+        examples = GUIDE / "files" / "examples"
+        metadata = json.loads((examples / "baseline" / "metadata.json").read_bytes())
+        self.assertEqual(replay["metadataOrder"], [obs["id"] for obs in metadata["observations"]])
+
+        for name, expected in (("baseline", "source"), ("matched", "source"), ("counts-drift", "drift")):
+            with self.subTest(export=name):
+                features, observations, counts = labeled_example_counts(examples / name)
+                self.assertCountEqual(replay["features"], features)
+                self.assertCountEqual(replay["observations"], observations)
+                if name != "baseline":
+                    self.assertEqual(replay["observations"], observations)
+                aligned = [[counts[feature, obs] for obs in replay["observations"]] for feature in replay["features"]]
+                self.assertEqual(replay[expected], aligned)
+
+        source, drift = replay["source"], replay["drift"]
+        self.assertEqual(list(map(sum, source)), list(map(sum, drift)))
+        self.assertEqual(list(map(sum, zip(*source))), list(map(sum, zip(*drift))))
+        changed = sum(
+            before != after
+            for source_row, drift_row in zip(source, drift, strict=True)
+            for before, after in zip(source_row, drift_row, strict=True)
+        )
+        self.assertEqual(changed, 4)
+
     def test_toolkit_navigation_points_to_the_guide_and_examples(self):
         portfolio = LinkInventory()
         portfolio.feed((ROOT / "index.html").read_text(encoding="utf-8"))
