@@ -28,17 +28,18 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
     def test_release_directory_and_pinned_example(self):
         links = read_page(GUIDE / "index.html").links
         tools = {
-            "omics-design-audit": "cli",
-            "hgnc-release-audit": "guide",
-            "spatial-qc-ledger": "guide",
-            "donor-split-audit": "guide",
-            "cellmeta-receipt": "guide",
-            "counts-matrix-receipt": "guide",
+            "omics-design-audit": ("cli", "24664339"),
+            "hgnc-release-audit": ("guide", "24663461"),
+            "spatial-qc-ledger": ("guide", "24664016"),
+            "donor-split-audit": ("guide", "24664330"),
+            "cellmeta-receipt": ("guide", "24664720"),
+            "counts-matrix-receipt": ("guide", "24664507"),
         }
-        for tool, anchor in tools.items():
+        for tool, (anchor, record) in tools.items():
             with self.subTest(tool=tool):
                 self.assertIn(f"https://github.com/vxxqv/{tool}/releases/latest", links)
                 self.assertIn(f"https://vxxqv.github.io/{tool}/#{anchor}", links)
+                self.assertIn(f"https://doi.org/10.5281/zenodo.{record}", links)
         example = "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.1/"
         self.assertEqual(
             {link for link in links if "/releases/download/" in link},
