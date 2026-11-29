@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://vxxqv.github.io/guides/single-cell-handoff/">
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="guide.css">
+  <script src="replay.js" defer></script>
   <title>Audit a single-cell handoff | Vivaan Patni</title>
 </head>
 <body>
@@ -22,6 +23,7 @@
     <div class="intro guide-intro">
       <h1>Audit a single-cell handoff</h1>
       <p>Follow five synthetic observations from AnnData to R. Check typed metadata, every sparse count, and whether a consumer can safely attach metadata in row order.</p>
+      <p><a href="#handoff-replay">Try the browser replay</a></p>
     </div>
 
     <section class="featured guide-download" aria-labelledby="download-heading">
@@ -38,6 +40,57 @@
         <code>702860128cdece0da6a600b7459eea3681316213abc2e827b51d315817562393</code>
         <a href="SHA256SUMS.txt" download>Download checksum file</a>
       </div>
+    </section>
+
+    <section class="portfolio-section handoff-replay" id="handoff-replay" aria-labelledby="replay-heading" tabindex="-1">
+      <h2 id="replay-heading">Try the handoff in your browser</h2>
+      <p class="guide-copy">Compare each export with its source. Both preserve the same IDs and count totals. Then change how the original metadata attaches to the reordered matrix. The replay uses the archived synthetic example.</p>
+      <p class="replay-fallback guide-copy">Read the <a href="#changed-counts">four count changes</a> and the <a href="#observation-binding">metadata binding result</a> in the worked example below.</p>
+      <div class="replay-live" hidden>
+        <div class="replay-panel">
+          <h3>Compare labeled counts</h3>
+          <fieldset>
+            <legend>Export to compare</legend>
+            <label><input type="radio" name="replay-export" value="matched" checked> Matched export</label>
+            <label><input type="radio" name="replay-export" value="drift"> Count drift</label>
+          </fieldset>
+          <output id="replay-count-status" aria-live="polite" aria-atomic="true"></output>
+          <table class="guide-table replay-matrix">
+            <caption>Counts by feature and observation. Changed cells show source → export.</caption>
+            <thead></thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+          <p class="replay-note">Compare counts by both IDs. Totals alone miss changes that cancel out.</p>
+        </div>
+        <div class="replay-panel">
+          <h3>Attach the original metadata</h3>
+          <fieldset>
+            <legend>Binding rule</legend>
+            <label><input type="radio" name="replay-binding" value="keyed" checked> Match by ID</label>
+            <label><input type="radio" name="replay-binding" value="positional"> Assign by position</label>
+          </fieldset>
+          <output id="replay-binding-status" aria-live="polite" aria-atomic="true"></output>
+          <table class="guide-table replay-binding">
+            <caption>Metadata pairs in the exported matrix order</caption>
+            <thead>
+              <tr><th scope="col">Matrix ID</th><th scope="col">Metadata ID</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="replay-note">Check the binding rule used by the next step, even when both exports contain the same IDs.</p>
+        </div>
+        <p class="replay-evidence"><a href="#cases">Read the export receipts</a><a href="#observation-binding">Read the binding receipts</a><a href="#run">Run the checks yourself</a></p>
+      </div>
+      <script type="application/json" id="handoff-replay-data">
+        {
+          "features": ["001", "F-001", "F-empty"],
+          "observations": ["O-A", "O-C", "O-empty", "O-B", "O-D"],
+          "metadataOrder": ["O-B", "O-D", "O-C", "O-A", "O-empty"],
+          "source": [[3, 0, 0, 1, 6], [0, 8, 0, 5, 2], [0, 0, 0, 0, 0]],
+          "drift": [[3, 0, 0, 2, 5], [0, 8, 0, 4, 3], [0, 0, 0, 0, 0]]
+        }
+      </script>
     </section>
 
     <section class="portfolio-section" id="cases" aria-labelledby="cases-heading">
