@@ -1,5 +1,6 @@
 """Execute the exact commands from the portfolio's release verification guide."""
 
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
 import subprocess
@@ -80,6 +81,13 @@ def check():
         if tampered.returncode == 0 or (tampered_dir / ".venv").exists():
             raise RuntimeError("A modified wheel passed the checksum or reached installation")
         print("Modified wheel rejected before installation.")
+
+        tampered_sha = sha256((tampered_dir / wheel).read_bytes()).hexdigest()
+        (tampered_dir / "SHA256SUMS.txt").write_text(f"{tampered_sha}  {wheel}\n", encoding="ascii")
+        tampered = subprocess.run(runner, cwd=tampered_dir, capture_output=True, text=True, timeout=20)
+        if tampered.returncode == 0 or (tampered_dir / ".venv").exists():
+            raise RuntimeError("A replacement checksum hid a modified wheel")
+        print("Modified wheel and replacement checksum rejected before installation.")
 
 
 if __name__ == "__main__":

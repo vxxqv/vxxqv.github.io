@@ -39,8 +39,10 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
             with self.subTest(tool=tool):
                 self.assertIn(f"https://github.com/vxxqv/{tool}/releases/latest", links)
                 self.assertIn(f"https://vxxqv.github.io/{tool}/#{anchor}", links)
-        example = "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.0/"
+        example = "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.1/"
         self.assertEqual(
             {link for link in links if "/releases/download/" in link},
-            {example + "cellmeta_receipt-0.2.0-py3-none-any.whl", example + "SHA256SUMS.txt"},
+            {example + "cellmeta_receipt-0.2.1-py3-none-any.whl", example + "SHA256SUMS.txt"},
         )
+        self.assertIn("https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.2.1", links)
+        self.assertIn("https://doi.org/10.5281/zenodo.24664720", links)
