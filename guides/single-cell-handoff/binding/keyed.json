@@ -1,0 +1,37 @@
+{
+  "binding": "keyed",
+  "compatible": true,
+  "counts": {
+    "byKind": {
+      "row_reordered": 1
+    },
+    "expected": 1,
+    "unexpected": 0
+  },
+  "details": [
+    {
+      "axisObservation": "O-A",
+      "kind": "row_reordered",
+      "metadataObservation": "O-B",
+      "sharedPosition": 1,
+      "status": "expected"
+    }
+  ],
+  "detailsOmitted": 0,
+  "inputs": {
+    "axisSHA256": "4eeec0f6a0beb231db759c7f88d378e5a410724b50d010e1e2a38ec656346a76",
+    "expectedObservationsSHA256": null,
+    "metadata": {
+      "nativeSHA256": "a28c054f8e0453a0ceef7a7bc48f93836d7d63c67ff32ef274c8b842ca61f8f9",
+      "snapshotSHA256": "1dca1bfe568c824e62dd3da1bccdc45d6c9328075d051fc845cb87b82e31d5e5"
+    }
+  },
+  "receiptType": "observation-axis",
+  "schemaVersion": 1,
+  "scope": "full",
+  "shape": {
+    "axisObservations": 5,
+    "expectedObservations": 5,
+    "metadataObservations": 5
+  }
+}
