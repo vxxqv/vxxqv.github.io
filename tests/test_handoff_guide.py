@@ -37,6 +37,19 @@ class LinkInventory(HTMLParser):
 
 
 class HandoffGuideTest(unittest.TestCase):
+    def test_toolkit_navigation_points_to_the_guide_and_examples(self):
+        portfolio = LinkInventory()
+        portfolio.feed((ROOT / "index.html").read_text(encoding="utf-8"))
+        guide = LinkInventory()
+        guide.feed((GUIDE / "index.html").read_text(encoding="utf-8"))
+        route = "guides/single-cell-handoff/"
+        guide_links = {link for link in portfolio.links if link.startswith(route)}
+        self.assertEqual(guide_links, {route, route + "#metadata-drift", route + "#counts-drift"})
+        for link in guide_links:
+            fragment = urlsplit(link).fragment
+            if fragment:
+                self.assertIn(fragment, guide.ids)
+
     def test_relative_assets_and_navigation(self):
         page = LinkInventory()
         page.feed((GUIDE / "index.html").read_text(encoding="utf-8"))
