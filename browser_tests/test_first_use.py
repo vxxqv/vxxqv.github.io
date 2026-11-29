@@ -1,0 +1,92 @@
+import functools
+import hashlib
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+import re
+from threading import Thread
+import unittest
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE_PATH = "/guides/single-cell-handoff/"
+
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+
+class FirstUseTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        handler = functools.partial(QuietHandler, directory=ROOT)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+        cls.addClassCleanup(server.server_close)
+        cls.base_url = f"http://127.0.0.1:{server.server_port}"
+        worker = Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        cls.addClassCleanup(worker.join, 5)
+        cls.addClassCleanup(server.shutdown)
+
+        playwright = sync_playwright().start()
+        cls.addClassCleanup(playwright.stop)
+        browser_path = os.environ.get("PORTFOLIO_TEST_BROWSER")
+        cls.browser = playwright.chromium.launch(executable_path=browser_path)
+        cls.addClassCleanup(cls.browser.close)
+
+    def page(self, width, **options):
+        context = self.browser.new_context(viewport={"width": width, "height": 720}, **options)
+        self.addCleanup(context.close)
+
+        def block_external(route):
+            url = urlsplit(route.request.url)
+            if url.hostname == "127.0.0.1":
+                route.continue_()
+            else:
+                route.abort()
+
+        context.route("**/*", block_external)
+        return context.new_page()
+
+    def follow_skip_link(self, page):
+        page.keyboard.press("Tab")
+        expect(page.get_by_role("link", name="Skip to content")).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(page.get_by_role("main")).to_be_focused()
+
+    def no_horizontal_overflow(self, page):
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+
+    def test_mobile_keyboard_can_reach_the_handoff(self):
+        page = self.page(320)
+        self.assertTrue(page.goto(self.base_url + "/").ok)
+        self.follow_skip_link(page)
+        self.no_horizontal_overflow(page)
+        toolkit = page.locator("#workflow-index")
+        link = toolkit.get_by_role("link", name="Worked single-cell example")
+        link.focus()
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(self.base_url + GUIDE_PATH)
+        expect(page.get_by_role("heading", name="Audit a single-cell handoff", level=1)).to_be_visible()
+        self.no_horizontal_overflow(page)
+
+    def test_guide_download_matches_published_manifest_without_javascript(self):
+        page = self.page(1280, java_script_enabled=False, forced_colors="active")
+        self.assertTrue(page.goto(self.base_url + GUIDE_PATH).ok)
+        self.follow_skip_link(page)
+        expect(page.get_by_role("heading", name="Where four counts changed")).to_be_visible()
+        archive_link = page.get_by_role("link", name=re.compile(r"^Download the synthetic example"))
+        archive_link.focus()
+        with page.expect_download() as download:
+            page.keyboard.press("Enter")
+        self.assertEqual(download.value.suggested_filename, "single-cell-handoff-fixture.zip")
+        checksum = (ROOT / GUIDE_PATH.strip("/") / "SHA256SUMS.txt").read_text(encoding="ascii").split()[0]
+        self.assertEqual(hashlib.sha256(download.value.path().read_bytes()).hexdigest(), checksum)
+
+
+if __name__ == "__main__":
+    unittest.main()
