@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import sys
 
-from run_check import STATES, receipt_matches_status
+from run_check import BINDINGS, STATES, receipt_matches_status
 
 
 CHECKS = {"metadata": "Metadata", "counts": "Counts"}
@@ -20,7 +20,7 @@ def unique_record(pairs):
     return record
 
 
-def check_code(output, name):
+def check_code(output, name, binding=None):
     """Return a validated gate code without returning any published input values."""
     folder = output / name
     try:
@@ -36,18 +36,24 @@ def check_code(output, name):
             return 2
         if code == 2:
             return 2
-        if status.keys() != STATUS_FIELDS or type(status["toolExitCode"]) is not int:
+        expected_fields = STATUS_FIELDS
+        if name == "axis":
+            expected_fields = STATUS_FIELDS | {"binding"}
+            if status.get("binding") != binding:
+                return 2
+        if status.keys() != expected_fields or type(status["toolExitCode"]) is not int:
             return 2
         if status["toolExitCode"] != code:
             return 2
         receipt = (folder / "receipt.json").read_bytes()
-        return code if receipt_matches_status(name, receipt, code) else 2
+        return code if receipt_matches_status(name, receipt, code, binding) else 2
     except (KeyError, OSError, TypeError, ValueError, RecursionError):
         return 2
 
 
-def summary(output):
-    codes = {name: check_code(output, name) for name in CHECKS}
+def summary(output, binding=None):
+    checks = {**CHECKS, "axis": "Observation axis"} if binding else CHECKS
+    codes = {name: check_code(output, name, binding) for name in checks}
     overall = max(codes.values())
     rows = [
         "### Single-cell handoff",
@@ -55,7 +61,7 @@ def summary(output):
         "| Check | Outcome |",
         "| --- | --- |",
     ]
-    rows.extend(f"| {label} | {STATES[codes[name]].title()} |" for name, label in CHECKS.items())
+    rows.extend(f"| {label} | {STATES[codes[name]].title()} |" for name, label in checks.items())
     rows.extend(("", f"Overall **{STATES[overall].title()}** (exit `{overall}`).", ""))
     return "\n".join(rows), overall
 
@@ -64,9 +70,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="published handoff output directory")
     parser.add_argument("--output", type=Path, help="append UTF-8 Markdown to this file")
+    parser.add_argument("--binding", choices=BINDINGS, help="include the requested observation-axis check")
     args = parser.parse_args()
 
-    rendered, code = summary(args.directory)
+    rendered, code = summary(args.directory, args.binding)
     try:
         if args.output is None:
             print(rendered, end="")

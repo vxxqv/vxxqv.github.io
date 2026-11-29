@@ -21,14 +21,18 @@ class HandoffSummaryTests(unittest.TestCase):
         self.put_result("metadata", 0)
         self.put_result("counts", 0)
 
-    def put_result(self, name, code):
+    def put_result(self, name, code, binding=None):
         folder = self.output / name
         folder.mkdir(exist_ok=True)
         status = {"check": name, "state": STATES[code], "exitCode": code, "toolExitCode": code}
+        if binding:
+            status["binding"] = binding
         if code < 2:
             receipt = {"schemaVersion": 1}
             if name == "metadata":
                 receipt["compatible"] = code == 0
+            elif name == "axis":
+                receipt.update(receiptType="observation-axis", binding=binding, compatible=code == 0)
             else:
                 receipt["state"] = "equal" if code == 0 else "different"
             self.write_json(folder / "receipt.json", receipt)
@@ -129,6 +133,32 @@ class HandoffSummaryTests(unittest.TestCase):
         self.assertEqual(report.returncode, 1, report.stderr)
         self.assertEqual(report.stdout + report.stderr, "")
         self.assertEqual(destination.read_bytes(), b"A previous summary\n\n" + console.stdout.encode("utf-8"))
+
+    def test_requested_axis_can_pass_report_findings_or_be_missing(self):
+        for binding, code in (("keyed", 0), ("positional", 1)):
+            with self.subTest(binding=binding):
+                self.put_result("axis", code, binding)
+                arguments = ("--binding", binding)
+                report = self.render(*arguments)
+                gate = self.invoke(RUNNER, "gate", self.output, *arguments)
+                self.assertEqual(report.returncode, code)
+                self.assertEqual(report.returncode, gate.returncode)
+                self.assertIn(f"| Observation axis | {STATES[code].title()} |", report.stdout)
+        self.assertNotIn("Observation axis", self.render().stdout)
+        (self.output / "axis/status.json").unlink()
+        missing = self.render("--binding", "keyed")
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn("| Observation axis | Error |", missing.stdout)
+
+    def test_rejects_axis_with_the_wrong_binding_in_either_record(self):
+        self.put_result("axis", 0, "keyed")
+        self.assertEqual(self.render("--binding", "positional").returncode, 2)
+        receipt = self.output / "axis/receipt.json"
+        correct = json.loads(receipt.read_bytes())
+        self.write_json(receipt, dict(correct, binding="positional"))
+        report = self.render("--binding", "keyed")
+        self.assertEqual(report.returncode, 2)
+        self.assertIn("| Observation axis | Error |", report.stdout)
 
     def test_output_failure_reports_only_a_fixed_message(self):
         target = self.output / "literal-private-parent" / "output.md"
