@@ -43,11 +43,56 @@
 .guide-table th, .guide-table td { padding: .55rem .65rem; text-align: left; border-bottom: 1px solid var(--line); }
 .guide-table thead, .guide-table tfoot { background: #eef2e8; }
 
+.handoff-replay:focus { outline: 2px solid var(--accent); outline-offset: 4px; }
+.handoff-replay [hidden] { display: none; }
+.replay-live { display: grid; gap: 1rem; margin-top: 1rem; }
+.replay-panel {
+  min-width: 0;
+  padding: clamp(.45rem, 1.7vw, 1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.replay-panel fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .85rem;
+  min-inline-size: 0;
+  margin: .65rem 0;
+  padding: .1rem .45rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+}
+.replay-panel legend { padding-inline: .15rem; color: var(--muted); font-size: .84rem; }
+.replay-panel label { display: inline-flex; gap: .35rem; min-height: 44px; align-items: center; font-size: .91rem; cursor: pointer; }
+.replay-panel input { accent-color: var(--accent); margin: 0; }
+.replay-panel label:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.replay-panel output { display: block; font-weight: 650; }
+.replay-panel .guide-table { max-width: none; margin-top: .7rem; }
+.replay-panel .guide-table th, .replay-panel .guide-table td { padding: .4rem .24rem; overflow-wrap: anywhere; }
+.replay-matrix { table-layout: fixed; font-size: clamp(.72rem, 1.2vw, .88rem); }
+.replay-panel .replay-matrix th:not(:first-child), .replay-panel .replay-matrix td {
+  border-inline-start: 1px solid var(--line);
+  text-align: center;
+}
+.replay-matrix th:first-child { width: 20%; }
+.replay-matrix th:last-child { width: 12%; }
+.replay-panel .replay-change { background: #f6e5c1; color: var(--ink); font-weight: 700; }
+.replay-panel .replay-matrix .replay-change + .replay-change { border-inline-start-color: var(--muted); }
+.replay-panel .replay-note { margin-top: .7rem; color: var(--muted); font-size: .92rem; }
+.replay-evidence { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.replay-evidence a { display: inline-flex; min-height: 44px; align-items: center; }
+
 @media (min-width: 52rem) {
   .handoff-guide .guide-download { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+  .replay-live { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .replay-evidence { grid-column: 1 / -1; }
 }
 @media (max-width: 31rem) {
   .guide-intro h1 { font-size: 2.6rem; }
   .guide-table th, .guide-table td { padding-inline: .35rem; }
   .guide-table { font-size: .8rem; }
+  .replay-panel .replay-matrix { table-layout: auto; font-size: .72rem; }
+  .replay-panel .replay-matrix th { width: auto; padding-inline: .15rem; overflow-wrap: normal; }
+  .replay-panel .replay-matrix td { padding-inline: .05rem; }
 }
