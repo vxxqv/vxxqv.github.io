@@ -19,7 +19,7 @@ class ReceiptReviewGuideTest(unittest.TestCase):
     def test_relative_assets_and_anchor_targets(self):
         page = read_page(GUIDE / "index.html")
         jumps = {"design", "donor", "spatial", "hgnc", "cellmeta", "counts"}
-        self.assertEqual({link[1:] for link in page.links if link.startswith("#")}, jumps | {"content"})
+        self.assertEqual({link[1:] for link in page.links if link.startswith("#")}, jumps | {"content", "sharing"})
         for link in sorted(page.links):
             url = urlsplit(link)
             if url.scheme or url.netloc:

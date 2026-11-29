@@ -13,7 +13,7 @@
 .review-index a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
 .review-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); }
 .review-grid h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); scroll-margin-top: .8rem; }
-.review-grid h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.review-grid h2:focus-visible, .review-note h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .review-grid dl { margin: .65rem 0 0; }
 .review-grid dt { margin-top: .53rem; font-weight: 650; }
 .review-grid dd { margin: .15rem 0 0; color: var(--muted); }
