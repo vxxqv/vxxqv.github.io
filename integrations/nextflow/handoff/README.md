@@ -45,6 +45,8 @@ status and the other task's valid receipt. Nextflow exits successfully after pub
 ordinary tool outcomes. The final `gate` command prints both checks and returns the
 combined status. A Nextflow staging or execution failure also stops the chained command.
 
+For a compact Markdown report of the two checks, use the [GitHub Actions job summary](github-summary.md).
+
 ## Use your own exports
 
 Put `metadata.json`, `bundle.json`, and the matrix and axis files referenced by the bundle
