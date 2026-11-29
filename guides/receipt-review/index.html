@@ -26,6 +26,7 @@
     <section class="review-note" aria-labelledby="before-review">
       <h2 id="before-review">Start with the reported outcome</h2>
       <p>Keep the original inputs and settings. Resolve any input or execution error before interpreting findings. A replay checks whether a receipt matches its original inputs. It can succeed for a blocked contrast, an incomplete split, or different counts.</p>
+      <div class="links"><a href="#sharing">Before sharing a receipt</a></div>
     </section>
 
     <nav class="review-index" aria-label="Receipt tools">
@@ -121,6 +122,22 @@
         </div>
       </article>
     </div>
+
+    <section class="review-note review-followup" aria-labelledby="sharing">
+      <h2 id="sharing" tabindex="-1">Before sharing a receipt</h2>
+      <p>The viewers open files locally. Before attaching a receipt to an issue or public archive, check the JSON for data carried through from your inputs.</p>
+      <ul>
+        <li><strong>Design and split audits.</strong> Check design column and contrast names, sample IDs in alignment mismatches, and fold names, identity keys, and row references.</li>
+        <li><strong>Spatial QC and HGNC.</strong> Check sample and spot IDs, recorded reasons and evidence rows, as well as original result identifiers, weights, and group names.</li>
+        <li><strong>Metadata and counts.</strong> Check observation IDs, column names, and before-and-after values. Count receipts can include literal feature and observation IDs, exact counts, and samples of added or removed IDs.</li>
+      </ul>
+      <p>CellMeta Receipt and Donor Split Audit offer <code>--counts-only</code> to omit detailed values and identities. Review the remaining totals and input fingerprints before sharing, especially for small cohorts.</p>
+      <p>Keep the unmodified receipt and its exact inputs and settings for replay. Use a synthetic example when the original receipt cannot be shared.</p>
+      <div class="links">
+        <a href="https://vxxqv.github.io/cellmeta-receipt/#share-title">CellMeta counts-only guidance</a>
+        <a href="https://github.com/vxxqv/donor-split-audit/blob/main/docs/format.md#receipt">Donor Split receipt fields</a>
+      </div>
+    </section>
 
     <p class="review-followup">For a complete replay of the metadata, count and observation-order checks, open the <a href="../single-cell-handoff/">worked single-cell handoff</a>.</p>
   </main>
