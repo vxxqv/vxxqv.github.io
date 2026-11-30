@@ -49,6 +49,7 @@
           <a class="primary-link" href="single-cell-handoff-fixture.zip" download>Download the synthetic example <span aria-hidden="true">↓</span></a>
           <span class="demo-note">ZIP · 76 KiB</span>
         </div>
+        <div class="links featured-links"><a href="#nextflow-handoff">Run with Nextflow</a></div>
       </div>
       <div class="guide-checksum">
         <strong>SHA-256</strong>
@@ -197,13 +198,6 @@ cellmeta-receipt check-axis aligned-metadata.json examples/matched/observations.
           <a href="https://github.com/vxxqv/counts-matrix-receipt/releases/tag/v0.2.0">Counts Matrix Receipt v0.2.0 release</a>
         </div>
       </div>
-      <div class="guide-ci" id="nextflow-handoff">
-        <h3>Gate a Nextflow handoff</h3>
-        <p class="guide-copy">The Linux example runs both checks and saves their statuses and valid receipts before applying the gate. The matched export exits <code>0</code>. Metadata drift and count drift each exit <code>1</code>. A missing candidate matrix exits <code>2</code> and still leaves the metadata receipt available.</p>
-        <div class="links">
-          <a href="https://github.com/vxxqv/vxxqv.github.io/blob/main/integrations/nextflow/handoff/README.md">Nextflow example and commands</a>
-        </div>
-      </div>
       <div class="guide-ci" id="snakemake-handoff">
         <h3>Gate a Snakemake handoff</h3>
         <p class="guide-copy">Run the metadata and count checks on the same export pair, with an optional keyed or positional observation check. The starter saves valid receipts and check statuses before returning the combined exit code.</p>
@@ -219,6 +213,17 @@ cellmeta-receipt check-axis aligned-metadata.json examples/matched/observations.
           <a href="https://github.com/vxxqv/workflow-verification-skills/releases/download/v0.3.0/audit-single-cell-handoff.zip">Download the tested skill</a>
         </div>
       </div>
+      <section class="guide-ci" id="nextflow-handoff" aria-labelledby="nextflow-heading" tabindex="-1">
+        <h3 id="nextflow-heading">Run the Nextflow workflow</h3>
+        <p class="guide-copy">The Workflow RO-Crate bundles runnable source, setup commands, synthetic exports, and expected receipts. The workflow saves both check results before applying the gate. The matched export exits <code>0</code>. Metadata drift and count drift each exit <code>1</code>. A missing candidate matrix exits <code>2</code> and leaves the metadata receipt available.</p>
+        <p class="guide-copy">All four cases passed end to end on hosted Linux x86-64 using Nextflow 26.10.7, Java 21.0.13.1+2, Python 3.12, CellMeta Receipt 0.2.0, and Counts Matrix Receipt 0.3.0. On native Windows with Python 3.14.0, Nextflow lint and the task replays passed. The full Nextflow session stopped before either task started with <code>Unknown signal: HUP</code>.</p>
+        <div class="links">
+          <a href="single-cell-handoff-nextflow.crate.zip" download>Download the runnable Nextflow source (ZIP)</a>
+          <a href="single-cell-handoff-nextflow.validation.json">Workflow validation and checksum (JSON)</a>
+          <a href="https://github.com/vxxqv/vxxqv.github.io/actions/runs/46319786911">Passing Linux run</a>
+          <a href="https://github.com/vxxqv/vxxqv.github.io/blob/d6a2ae970257ee39cdf489215c4bfc72bc0d4666/integrations/nextflow/handoff/README.md">Nextflow example and commands</a>
+        </div>
+      </section>
       <div class="guide-ci" id="captured-run">
         <h3>Inspect a captured comparison run</h3>
         <p class="guide-copy">The Process Run RO-Crate contains the exact synthetic exports, both observed receipts, tool versions, UTC timings, and checksums. The metadata check exited <code>0</code> and the count check exited <code>1</code> after finding four changed coordinates. Both checks produced valid results.</p>

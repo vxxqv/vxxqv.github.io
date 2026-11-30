@@ -17,6 +17,8 @@ from scripts.build_handoff_archive import ARCHIVE, build, source_paths
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "guides" / "single-cell-handoff"
+WORKFLOW_ARCHIVE = "single-cell-handoff-nextflow.crate.zip"
+WORKFLOW_VALIDATION = "single-cell-handoff-nextflow.validation.json"
 
 
 def labeled_example_counts(directory):
@@ -138,6 +140,31 @@ class HandoffGuideTest(unittest.TestCase):
             copytree(sources, rebuilt / "files")
             self.assertEqual(build(rebuilt), expected)
             self.assertEqual((rebuilt / ARCHIVE).read_bytes(), archive.read_bytes())
+
+    def test_nextflow_download_matches_the_validation_report(self):
+        page = LinkInventory()
+        page.feed((GUIDE / "index.html").read_text(encoding="utf-8"))
+        report = json.loads((GUIDE / WORKFLOW_VALIDATION).read_bytes())
+        archive = GUIDE / WORKFLOW_ARCHIVE
+        self.assertIn(WORKFLOW_ARCHIVE, page.downloads)
+        self.assertIn(WORKFLOW_VALIDATION, page.links)
+        self.assertIn(report["hostedVerification"]["run"], page.links)
+        self.assertEqual(report["crate"], WORKFLOW_ARCHIVE)
+        self.assertEqual(sha256(archive.read_bytes()).hexdigest(), report["sha256"])
+        self.assertTrue(report["validation"]["workflowRequired"]["passed"])
+
+        with ZipFile(archive) as bundle:
+            self.assertIsNone(bundle.testzip())
+            members = report["archiveFiles"]
+            self.assertCountEqual(bundle.namelist(), [member["path"] for member in members])
+            for member in members:
+                with self.subTest(path=member["path"]):
+                    contents = bundle.read(member["path"])
+                    self.assertEqual(sha256(contents).hexdigest(), member["sha256"])
+            graph = json.loads(bundle.read("ro-crate-metadata.json"))["@graph"]
+            root = next(entity for entity in graph if entity["@id"] == "./")
+            self.assertEqual(root["mainEntity"]["@id"], report["entryPoint"])
+            self.assertIn("LICENSE", bundle.namelist())
 
     def test_receipt_outcomes_and_source_fingerprints(self):
         examples = GUIDE / "files" / "examples"
