@@ -170,6 +170,12 @@ python check-source-archive/scripts/source_archive.py resultreview-v0.2.0-source
       <p>Expect 71 exact files and exit code 0. A missing, unexpected, or changed file makes the verification fail. The script reads the source ZIP without extracting it.</p>
     </section>
 
+    <section class="portfolio-section release-section" aria-labelledby="archive-checks">
+      <h2 id="archive-checks">Archived source checks</h2>
+      <p>On November 30, 2026, all 545 file paths and contents in 11 Zenodo source archives matched their tagged Git commits. The record lists each archive’s DOI, SHA-256, commit, and matched file count.</p>
+      <div class="links"><a href="archive-checks-2026-11-30.json" download>Download the source verification record (JSON)</a></div>
+    </section>
+
     <section class="release-scope" aria-labelledby="scope">
       <h2 id="scope">What the checksum establishes</h2>
       <p>A match confirms that your download has the bytes described by the published checksum. GitHub locks the tag and assets for releases marked <strong>Immutable</strong>. <a href="https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases">How GitHub release locking works</a></p>
