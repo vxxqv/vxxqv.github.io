@@ -74,6 +74,8 @@ class PublicDiscoveryTest(unittest.TestCase):
         routes = {
             "/": ("profile", "Vivaan Patni | Research and software"),
             "/guides/receipt-review/": ("article", "When a receipt needs review | Vivaan Patni"),
+            "/guides/release-verification/": ("article", "Verify or cite a tool release | Vivaan Patni"),
+            "/guides/single-cell-handoff/": ("article", "Audit a single-cell handoff | Vivaan Patni"),
         }
         for route, (page_type, title) in routes.items():
             with self.subTest(route=route):
