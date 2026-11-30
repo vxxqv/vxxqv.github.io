@@ -34,6 +34,7 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
             "donor-split-audit": ("guide", "24664330"),
             "cellmeta-receipt": ("guide", "24666116"),
             "counts-matrix-receipt": ("guide", "24664507"),
+            "table-contract-check": ("install", "24663897"),
         }
         for tool, (anchor, record) in tools.items():
             with self.subTest(tool=tool):
