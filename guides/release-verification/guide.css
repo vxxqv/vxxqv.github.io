@@ -43,10 +43,17 @@
   background: var(--card);
 }
 .release-commands summary { color: var(--accent); cursor: pointer; font-weight: 650; }
-.release-commands pre {
+.release-commands pre, .source-archive-command {
   margin: .7rem 0 .2rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 .release-scope { margin: 1.8rem 0 2.5rem; }
 .release-scope h2 { font-size: 1.5rem; }
+.source-archive-command {
+  margin-block: 1rem;
+  padding: .8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}

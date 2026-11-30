@@ -233,6 +233,15 @@ class FirstUseTest(unittest.TestCase):
             expect(page.locator("#" + code)).to_be_visible()
             self.no_horizontal_overflow(page)
 
+        archive = page.get_by_role("link", name="Compare a source archive with Git")
+        archive.focus()
+        page.keyboard.press("Enter")
+        expect(page).to_have_url(self.base_url + VERIFICATION_PATH + "#source-archive")
+        expect(page.get_by_role("heading", name="Compare an archived source ZIP with Git")).to_be_focused()
+        expect(page.locator("#source-archive-commands")).to_contain_text("--commit 51ff9952")
+        expect(page.get_by_role("link", name="ResultReview 0.2.0 source ZIP")).to_be_visible()
+        self.no_horizontal_overflow(page)
+
     def test_version_citation_follows_install_links_in_the_keyboard_order(self):
         page = self.page(320, java_script_enabled=False, forced_colors="active")
         self.assertTrue(page.goto(self.base_url + VERIFICATION_PATH).ok)

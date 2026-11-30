@@ -43,7 +43,22 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
         example = "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.3.0/"
         self.assertEqual(
             {link for link in links if "/releases/download/" in link},
-            {example + "cellmeta_receipt-0.3.0-py3-none-any.whl", example + "SHA256SUMS.txt"},
+            {
+                example + "cellmeta_receipt-0.3.0-py3-none-any.whl",
+                example + "SHA256SUMS.txt",
+                "https://github.com/vxxqv/workflow-verification-skills/releases/download/v0.4.0/check-source-archive.zip",
+            },
         )
         self.assertIn("https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.3.0", links)
         self.assertIn("https://doi.org/10.5281/zenodo.24665550", links)
+
+    def test_source_archive_example_pins_the_record_and_full_commit(self):
+        path = GUIDE / "index.html"
+        page = read_page(path)
+        html = path.read_text(encoding="utf-8")
+        self.assertIn("source-archive", page.ids)
+        self.assertIn("source-archive-commands", page.ids)
+        self.assertIn("https://doi.org/10.5281/zenodo.24665532", page.links)
+        self.assertIn("https://zenodo.org/records/24665532/files/resultreview-v0.2.0-source.zip?download=1", page.links)
+        self.assertIn("--commit 51ff9952daa6a525fb6f54c44ec14ae9c005a887", html)
+        self.assertIn("--prefix resultreview-v0.2.0/", html)
