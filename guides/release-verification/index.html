@@ -41,6 +41,7 @@
     <nav class="release-jumps" aria-label="Verification guide sections">
       <a href="#tools">Find a release or citation</a>
       <a href="#example">Try a verified install</a>
+      <a href="#source-archive">Compare a source archive with Git</a>
     </nav>
 
     <section class="portfolio-section release-section" aria-labelledby="tools">
@@ -60,7 +61,7 @@
           <div class="links">
             <a href="https://github.com/vxxqv/hgnc-release-audit/releases/latest" aria-label="HGNC Release Audit release assets">Release assets</a>
             <a href="https://vxxqv.github.io/hgnc-release-audit/#guide" aria-label="Install HGNC Release Audit">Install guide</a>
-            <a href="https://doi.org/10.5281/zenodo.24663461" aria-label="Cite v0.2.0 of HGNC Release Audit">Cite v0.2.0</a>
+            <a href="https://doi.org/10.5281/zenodo.24665757" aria-label="Cite v0.2.1 of HGNC Release Audit">Cite v0.2.1</a>
           </div>
         </li>
         <li>
@@ -84,7 +85,7 @@
           <div class="links">
             <a href="https://github.com/vxxqv/cellmeta-receipt/releases/latest" aria-label="CellMeta Receipt release assets">Release assets</a>
             <a href="https://vxxqv.github.io/cellmeta-receipt/#guide" aria-label="Install CellMeta Receipt">Install guide</a>
-            <a href="https://doi.org/10.5281/zenodo.24665550" aria-label="Cite v0.3.0 of CellMeta Receipt">Cite v0.3.0</a>
+            <a href="https://doi.org/10.5281/zenodo.24666116" aria-label="Cite v0.4.0 of CellMeta Receipt">Cite v0.4.0</a>
           </div>
         </li>
         <li>
@@ -99,18 +100,18 @@
     </section>
 
     <section class="portfolio-section release-section" aria-labelledby="example">
-      <h2 id="example" tabindex="-1">Try it with CellMeta Receipt v0.3.0</h2>
+      <h2 id="example" tabindex="-1">Try it with CellMeta Receipt v0.4.0</h2>
       <p>Save both files to an empty folder. Open a terminal there with Python 3.11 or newer and virtual-environment support available. The wheel works on Windows and Linux.</p>
       <div class="links">
-        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.3.0/cellmeta_receipt-0.3.0-py3-none-any.whl">Download the v0.3.0 wheel</a>
-        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.3.0/SHA256SUMS.txt">Download SHA256SUMS.txt</a>
-        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.3.0">Release notes</a>
-        <a href="https://doi.org/10.5281/zenodo.24665550">Versioned source archive and citation</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.4.0/cellmeta_receipt-0.4.0-py3-none-any.whl">Download the v0.4.0 wheel</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.4.0/SHA256SUMS.txt">Download SHA256SUMS.txt</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.4.0">Release notes</a>
+        <a href="https://doi.org/10.5281/zenodo.24666116">Versioned source archive and citation</a>
       </div>
       <details class="release-commands">
         <summary>Windows PowerShell</summary>
-        <pre><code id="windows-commands">$wheel = 'cellmeta_receipt-0.3.0-py3-none-any.whl'
-$expected = '16b0c487cf0d715f08b9d54b9f138308cf2ebdaca25baa56954b6bd0b60986fa'
+        <pre><code id="windows-commands">$wheel = 'cellmeta_receipt-0.4.0-py3-none-any.whl'
+$expected = '30c901aa5ff768aa5c3ce2d391e40faaa068d3af050e2a70b902b2fdb78e73aa'
 $pattern = '^[a-f0-9]{64}\s+' + [regex]::Escape($wheel) + '$'
 $records = @(Get-Content -LiteralPath SHA256SUMS.txt | Where-Object { $_ -match $pattern })
 if ($records.Count -ne 1 -or ($records[0] -split '\s+', 2)[0] -ne $expected) {
@@ -129,8 +130,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Wheel installation failed.' }
         <summary>Linux Bash</summary>
         <pre><code id="linux-commands">(
     set -euo pipefail
-    wheel=cellmeta_receipt-0.3.0-py3-none-any.whl
-    expected=16b0c487cf0d715f08b9d54b9f138308cf2ebdaca25baa56954b6bd0b60986fa
+    wheel=cellmeta_receipt-0.4.0-py3-none-any.whl
+    expected=30c901aa5ff768aa5c3ce2d391e40faaa068d3af050e2a70b902b2fdb78e73aa
     awk -v wheel="$wheel" -v expected="$expected" '
         { sub(/\r$/, "") }
         $2 == wheel { count++; digest = $1 }
@@ -144,7 +145,21 @@ if ($LASTEXITCODE -ne 0) { throw 'Wheel installation failed.' }
     .venv/bin/cellmeta-receipt --version
 )</code></pre>
       </details>
-      <p>Check that the command prints <code>cellmeta-receipt 0.3.0</code>. If the hash differs, download both files again from the same release before retrying.</p>
+      <p>Check that the command prints <code>cellmeta-receipt 0.4.0</code>. If the hash differs, download both files again from the same release before retrying.</p>
+      <p>For a native R object, use the source distribution or versioned source ZIP. <a href="https://github.com/vxxqv/cellmeta-receipt/blob/v0.4.0/docs/replace-r-coldata.md">Replace column metadata by exact observation ID</a>.</p>
+    </section>
+
+    <section class="portfolio-section release-section" aria-labelledby="source-archive">
+      <h2 id="source-archive" tabindex="-1">Compare an archived source ZIP with Git</h2>
+      <p>A checksum can confirm that a download matches a published digest. A file-by-file check can also confirm that its paths and bytes match the tracked source at a specific commit.</p>
+      <ol>
+        <li>Save the <a href="https://zenodo.org/records/24665532/files/resultreview-v0.2.0-source.zip?download=1">ResultReview 0.2.0 source ZIP</a> without unzipping it. The <a href="https://doi.org/10.5281/zenodo.24665532">archived version record</a> links to the same release.</li>
+        <li>Download the <a href="https://github.com/vxxqv/workflow-verification-skills/releases/download/v0.4.0/check-source-archive.zip">Check Source Archive skill</a>. Use the <a href="https://github.com/vxxqv/workflow-verification-skills/releases/tag/v0.4.0">checksums from its release</a> before unzipping it into the same folder. Use Python 3.11 or newer and Git.</li>
+        <li>Clone the tagged repository. Use the full commit ID when you run the verifier.</li>
+      </ol>
+      <pre class="source-archive-command"><code id="source-archive-commands">git clone --branch v0.2.0 --single-branch https://github.com/vxxqv/resultreview.git
+python check-source-archive/scripts/source_archive.py resultreview-v0.2.0-source.zip --repo resultreview --commit 51ff9952daa6a525fb6f54c44ec14ae9c005a887 --prefix resultreview-v0.2.0/</code></pre>
+      <p>Expect 71 exact files and exit code 0. A missing, unexpected, or changed file makes the verification fail. The script reads the source ZIP without extracting it.</p>
     </section>
 
     <section class="release-scope" aria-labelledby="scope">
