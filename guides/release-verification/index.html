@@ -69,7 +69,7 @@
           <div class="links">
             <a href="https://github.com/vxxqv/cellmeta-receipt/releases/latest" aria-label="CellMeta Receipt release assets">Release assets</a>
             <a href="https://vxxqv.github.io/cellmeta-receipt/#guide" aria-label="Install CellMeta Receipt">Install guide</a>
-            <a href="https://doi.org/10.5281/zenodo.24664720" aria-label="Cite v0.2.1 of CellMeta Receipt">Cite v0.2.1</a>
+            <a href="https://doi.org/10.5281/zenodo.24665550" aria-label="Cite v0.3.0 of CellMeta Receipt">Cite v0.3.0</a>
           </div>
         </li>
         <li>
@@ -84,18 +84,18 @@
     </section>
 
     <section class="portfolio-section release-section" aria-labelledby="example">
-      <h2 id="example" tabindex="-1">Try it with CellMeta Receipt v0.2.1</h2>
+      <h2 id="example" tabindex="-1">Try it with CellMeta Receipt v0.3.0</h2>
       <p>Save both files to an empty folder. Open a terminal there with Python 3.11 or newer and virtual-environment support available. The wheel works on Windows and Linux.</p>
       <div class="links">
-        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.1/cellmeta_receipt-0.2.1-py3-none-any.whl">Download the v0.2.1 wheel</a>
-        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.1/SHA256SUMS.txt">Download SHA256SUMS.txt</a>
-        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.2.1">Release notes</a>
-        <a href="https://doi.org/10.5281/zenodo.24664720">Versioned source archive and citation</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.3.0/cellmeta_receipt-0.3.0-py3-none-any.whl">Download the v0.3.0 wheel</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.3.0/SHA256SUMS.txt">Download SHA256SUMS.txt</a>
+        <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.3.0">Release notes</a>
+        <a href="https://doi.org/10.5281/zenodo.24665550">Versioned source archive and citation</a>
       </div>
       <details class="release-commands">
         <summary>Windows PowerShell</summary>
-        <pre><code id="windows-commands">$wheel = 'cellmeta_receipt-0.2.1-py3-none-any.whl'
-$expected = '0406823c172a72326451c0872a255970cb76c8d116d2e4508d0fdacf3c2c3831'
+        <pre><code id="windows-commands">$wheel = 'cellmeta_receipt-0.3.0-py3-none-any.whl'
+$expected = '16b0c487cf0d715f08b9d54b9f138308cf2ebdaca25baa56954b6bd0b60986fa'
 $pattern = '^[a-f0-9]{64}\s+' + [regex]::Escape($wheel) + '$'
 $records = @(Get-Content -LiteralPath SHA256SUMS.txt | Where-Object { $_ -match $pattern })
 if ($records.Count -ne 1 -or ($records[0] -split '\s+', 2)[0] -ne $expected) {
@@ -114,8 +114,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Wheel installation failed.' }
         <summary>Linux Bash</summary>
         <pre><code id="linux-commands">(
     set -euo pipefail
-    wheel=cellmeta_receipt-0.2.1-py3-none-any.whl
-    expected=0406823c172a72326451c0872a255970cb76c8d116d2e4508d0fdacf3c2c3831
+    wheel=cellmeta_receipt-0.3.0-py3-none-any.whl
+    expected=16b0c487cf0d715f08b9d54b9f138308cf2ebdaca25baa56954b6bd0b60986fa
     awk -v wheel="$wheel" -v expected="$expected" '
         { sub(/\r$/, "") }
         $2 == wheel { count++; digest = $1 }
@@ -129,7 +129,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Wheel installation failed.' }
     .venv/bin/cellmeta-receipt --version
 )</code></pre>
       </details>
-      <p>Check that the command prints <code>cellmeta-receipt 0.2.1</code>. If the hash differs, download both files again from the same release before retrying.</p>
+      <p>Check that the command prints <code>cellmeta-receipt 0.3.0</code>. If the hash differs, download both files again from the same release before retrying.</p>
     </section>
 
     <section class="release-scope" aria-labelledby="scope">

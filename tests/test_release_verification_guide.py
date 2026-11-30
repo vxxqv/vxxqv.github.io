@@ -32,7 +32,7 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
             "hgnc-release-audit": ("guide", "24663461"),
             "spatial-qc-ledger": ("guide", "24664016"),
             "donor-split-audit": ("guide", "24664330"),
-            "cellmeta-receipt": ("guide", "24664720"),
+            "cellmeta-receipt": ("guide", "24665550"),
             "counts-matrix-receipt": ("guide", "24664507"),
         }
         for tool, (anchor, record) in tools.items():
@@ -40,10 +40,10 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
                 self.assertIn(f"https://github.com/vxxqv/{tool}/releases/latest", links)
                 self.assertIn(f"https://vxxqv.github.io/{tool}/#{anchor}", links)
                 self.assertIn(f"https://doi.org/10.5281/zenodo.{record}", links)
-        example = "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.1/"
+        example = "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.3.0/"
         self.assertEqual(
             {link for link in links if "/releases/download/" in link},
-            {example + "cellmeta_receipt-0.2.1-py3-none-any.whl", example + "SHA256SUMS.txt"},
+            {example + "cellmeta_receipt-0.3.0-py3-none-any.whl", example + "SHA256SUMS.txt"},
         )
-        self.assertIn("https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.2.1", links)
-        self.assertIn("https://doi.org/10.5281/zenodo.24664720", links)
+        self.assertIn("https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.3.0", links)
+        self.assertIn("https://doi.org/10.5281/zenodo.24665550", links)

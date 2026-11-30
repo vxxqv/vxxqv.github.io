@@ -154,6 +154,11 @@
         <a href="binding/positional.json">Positional receipt</a>
         <a href="https://vxxqv.github.io/cellmeta-receipt/#viewer">Open a receipt in the viewer</a>
       </div>
+      <h3 id="reorder-metadata">Align the metadata before a positional step</h3>
+      <p class="guide-copy">If the workflow requires positional input and both files contain the same complete set of IDs, use <a href="https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.3.0">CellMeta Receipt v0.3.0</a> to write a new snapshot in the matrix's observation order. Keep the original snapshot for provenance.</p>
+      <pre><code>cellmeta-receipt align-axis examples/baseline/metadata.json examples/matched/observations.tsv --output aligned-metadata.json
+cellmeta-receipt check-axis aligned-metadata.json examples/matched/observations.tsv --binding positional --counts-only</code></pre>
+      <p class="guide-copy">Both commands exit <code>0</code> for this example. The new snapshot carries the same typed values and category declarations, and the matrix stays intact. A roster mismatch stops alignment before writing any output.</p>
     </section>
 
     <section class="portfolio-section" id="run" aria-labelledby="run-heading">
