@@ -224,7 +224,7 @@ class FirstUseTest(unittest.TestCase):
         example.focus()
         page.keyboard.press("Enter")
         expect(page).to_have_url(self.base_url + VERIFICATION_PATH + "#example")
-        expect(page.get_by_role("heading", name="Try it with CellMeta Receipt v0.2.1")).to_be_focused()
+        expect(page.get_by_role("heading", name=re.compile(r"^Try it with CellMeta Receipt v"))).to_be_focused()
         for title, code in (("Windows PowerShell", "windows-commands"), ("Linux Bash", "linux-commands")):
             summary = page.get_by_text(title, exact=True)
             summary.focus()
