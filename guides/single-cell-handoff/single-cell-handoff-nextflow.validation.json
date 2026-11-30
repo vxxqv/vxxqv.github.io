@@ -1,0 +1,539 @@
+{
+  "crate": "single-cell-handoff-nextflow.crate.zip",
+  "sha256": "1dea7526136f8b474e55f7661003e0e209e210c14ca482afced6f9cc023aeca7",
+  "bytes": 28535,
+  "workflowROCrate": "https://w3id.org/workflowhub/workflow-ro-crate/1.1",
+  "baseROCrate": "https://w3id.org/ro/crate/1.3",
+  "sourceRepository": "https://github.com/vxxqv/vxxqv.github.io",
+  "sourceCommit": "d6a2ae970257ee39cdf489215c4bfc72bc0d4666",
+  "entryPoint": "integrations/nextflow/handoff/main.nf",
+  "sourceFiles": [
+    {
+      "path": "LICENSE",
+      "sourceGitBlob": "dae1fa7764ca2610454fc96dea1ee4b28b68e59a",
+      "bytes": 1069,
+      "sha256": "954e1d0c480f0f528b8a0e866d6acce9b9b7174ee44122fdcd9a863b234bf76e"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/allow-row-reorder.json",
+      "sourceGitBlob": "5963e0aadbe92037771bd566b06efb14516097c6",
+      "bytes": 52,
+      "sha256": "6be9748fb2308e7ee4393be4cb141dd9deab3765baaf93bc77f7122f8df137e9"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/bundle.json",
+      "sourceGitBlob": "f732efc94a9061c5d744d8fd7b08e7ec8d8a98af",
+      "bytes": 140,
+      "sha256": "6a63d39e02d4aa733009edaa801627426bb71e8243fc0369c5707fbef51b469e"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/features.tsv",
+      "sourceGitBlob": "8435918abd93f4669caca2b961b037b8b82ddc46",
+      "bytes": 18,
+      "sha256": "9ce4d7d89dfbd33a38d95903366f620408e4ed378cdf19fee2765371df6e677e"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/matrix.mtx",
+      "sourceGitBlob": "801507c77d49a913921455bf5a9d36a9a037122d",
+      "bytes": 105,
+      "sha256": "a487f871b36ef50d5bcc04d1fddda23d32de819d4f16ae0b6995e0a6b80f08d1"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/metadata.json",
+      "sourceGitBlob": "bd4f09bc2e923d5c7b6f42015e509e266bf30f3b",
+      "bytes": 680,
+      "sha256": "1dca1bfe568c824e62dd3da1bccdc45d6c9328075d051fc845cb87b82e31d5e5"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/observations.tsv",
+      "sourceGitBlob": "dcae1ad8957db8572fdf219ceaca3f407a3be3f9",
+      "bytes": 24,
+      "sha256": "e6df5ff835c61a571261b1ae9f05b2f1ae1079740b3f0d0cb086143799065993"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/bundle.json",
+      "sourceGitBlob": "f59528da0f2634a8853ac2b66bf00f4834a87a6e",
+      "bytes": 140,
+      "sha256": "cc58270ea3f926c7e84d0e9eb5c0475b409c2a1eec7285f1b46b8b31ac986327"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/counts-receipt.json",
+      "sourceGitBlob": "2257603c5d489833e962eebf33f4abbdd90f3ba4",
+      "bytes": 2261,
+      "sha256": "1551ef44cc008054fc33da505174307118bfb9aaa1ecfc7c28511a386b3cb8f8"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/features.tsv",
+      "sourceGitBlob": "48a8e80e350c5ebf2a15bca7493fd74940b3c9af",
+      "bytes": 21,
+      "sha256": "b7503c41079f3ec7b57059f5bd3bb5b65fde5569be587287a8b712879be04c9b"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/matrix.mtx",
+      "sourceGitBlob": "b496d1bd4b9d199940f8d78f24b7341306e92f00",
+      "bytes": 99,
+      "sha256": "618d75e4d43b633831fff6663ca39d2e44006492a7f7bf091bc1d46f01174c02"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/metadata-receipt.json",
+      "sourceGitBlob": "8d0d283c4b8dbd5333896091541677bd8463400c",
+      "bytes": 1023,
+      "sha256": "5a51c17f1fbc47f94d21598742f08da1c5719c0145e5cd44a1f2d28eb9dbb64e"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/metadata.json",
+      "sourceGitBlob": "9baf18bda781cd1c61bcd0c3ff530230e6f8014d",
+      "bytes": 671,
+      "sha256": "e450be730ec5641e5fe8a1f37cb9def69d3e1a2eac109a2d763068df27c80581"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/observations.tsv",
+      "sourceGitBlob": "f02572c984232addcaaf798e48789b037157c890",
+      "bytes": 29,
+      "sha256": "4eeec0f6a0beb231db759c7f88d378e5a410724b50d010e1e2a38ec656346a76"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/bundle.json",
+      "sourceGitBlob": "f59528da0f2634a8853ac2b66bf00f4834a87a6e",
+      "bytes": 140,
+      "sha256": "cc58270ea3f926c7e84d0e9eb5c0475b409c2a1eec7285f1b46b8b31ac986327"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/counts-receipt.json",
+      "sourceGitBlob": "2090896d41175fdb40e21deb1a88b774823c3ab3",
+      "bytes": 1791,
+      "sha256": "6ebe829d73100f99987f85bda12e1ab01e7f4fdef7f46184e60670edfa9afa2e"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/features.tsv",
+      "sourceGitBlob": "48a8e80e350c5ebf2a15bca7493fd74940b3c9af",
+      "bytes": 21,
+      "sha256": "b7503c41079f3ec7b57059f5bd3bb5b65fde5569be587287a8b712879be04c9b"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/matrix.mtx",
+      "sourceGitBlob": "26778b9a7067eb0601738c7acdc5d6b619427054",
+      "bytes": 99,
+      "sha256": "f67ead3e1cfad15dd19b7c1dcf0024d136cf29ea523291f7aa9a90d4f73feb92"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/metadata-receipt.json",
+      "sourceGitBlob": "69c9565cb528b8e7b4fb9e43908b28e36e837ae3",
+      "bytes": 1023,
+      "sha256": "312d375bb709ddc517d713fa908cb4c9234cc468ba09c0c3078f8729d0b852b0"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/metadata.json",
+      "sourceGitBlob": "9568696cf74de338d5c31f92fe15ba3142af6c0a",
+      "bytes": 671,
+      "sha256": "d0e74983731334e59c36340a92a42413b109f1ac96432978e2d84c44353c62f9"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/observations.tsv",
+      "sourceGitBlob": "f02572c984232addcaaf798e48789b037157c890",
+      "bytes": 29,
+      "sha256": "4eeec0f6a0beb231db759c7f88d378e5a410724b50d010e1e2a38ec656346a76"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/bundle.json",
+      "sourceGitBlob": "f59528da0f2634a8853ac2b66bf00f4834a87a6e",
+      "bytes": 140,
+      "sha256": "cc58270ea3f926c7e84d0e9eb5c0475b409c2a1eec7285f1b46b8b31ac986327"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/counts-receipt.json",
+      "sourceGitBlob": "2090896d41175fdb40e21deb1a88b774823c3ab3",
+      "bytes": 1791,
+      "sha256": "6ebe829d73100f99987f85bda12e1ab01e7f4fdef7f46184e60670edfa9afa2e"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/features.tsv",
+      "sourceGitBlob": "48a8e80e350c5ebf2a15bca7493fd74940b3c9af",
+      "bytes": 21,
+      "sha256": "b7503c41079f3ec7b57059f5bd3bb5b65fde5569be587287a8b712879be04c9b"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/matrix.mtx",
+      "sourceGitBlob": "26778b9a7067eb0601738c7acdc5d6b619427054",
+      "bytes": 99,
+      "sha256": "f67ead3e1cfad15dd19b7c1dcf0024d136cf29ea523291f7aa9a90d4f73feb92"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/metadata-receipt.json",
+      "sourceGitBlob": "011b1599d5ed57056ee4d502fbc5915ff9f48bd2",
+      "bytes": 2926,
+      "sha256": "10738f1746209490d247cd52672dc59f56c6cc5c3162337bc4b1f644ace43b09"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/metadata.json",
+      "sourceGitBlob": "4e7ffae193d329684a4b64dfcabeb715cdfed706",
+      "bytes": 663,
+      "sha256": "78baee26d675ed657df54dbfb387472fcbe0ca81971f9cfe3f804f30462125e2"
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/observations.tsv",
+      "sourceGitBlob": "f02572c984232addcaaf798e48789b037157c890",
+      "bytes": 29,
+      "sha256": "4eeec0f6a0beb231db759c7f88d378e5a410724b50d010e1e2a38ec656346a76"
+    },
+    {
+      "path": "integrations/nextflow/handoff/README.md",
+      "sourceGitBlob": "c63a6bf0459ebbe9990b6a3b72c3b57034fee66b",
+      "bytes": 3051,
+      "sha256": "748bedae1db31bc64833c9f9df8e18250355136fc982e12c2c4afc9c859513de"
+    },
+    {
+      "path": "integrations/nextflow/handoff/github-summary.md",
+      "sourceGitBlob": "3e6e09593e48d4769e3e766084cc27d316d0e0d0",
+      "bytes": 1579,
+      "sha256": "091bd8852e67be427158bc7d2433cf9dfc6d475b4a6ea061e1a279632570c898"
+    },
+    {
+      "path": "integrations/nextflow/handoff/main.nf",
+      "sourceGitBlob": "4fbff7000b3d3f098c00dcff297711a9755acf15",
+      "bytes": 1467,
+      "sha256": "4b7be31f5be02f40c788efb253f0418b12940d5d60ae28f8124e17617a151775"
+    },
+    {
+      "path": "integrations/nextflow/handoff/run_check.py",
+      "sourceGitBlob": "e71e5516f622f4ba8b0cb77ee42789a2e449c44a",
+      "bytes": 5583,
+      "sha256": "454ee71d5cd9ed33b2cdbcb34fe071b2516704f4560904bf83f9b72fe579d7af"
+    },
+    {
+      "path": "integrations/nextflow/handoff/smoke.py",
+      "sourceGitBlob": "961ba4335e7548938b50d823041871718cd336ba",
+      "bytes": 3419,
+      "sha256": "5ded65ee9b25076a45f96cee08bad9dd2590e8d2256639e4217cb0378cc6cfbc"
+    },
+    {
+      "path": "integrations/nextflow/handoff/summarize.py",
+      "sourceGitBlob": "4abf7e6e94c2de6acc2048b110cba0f4877a6ccf",
+      "bytes": 3257,
+      "sha256": "cf7c8e12bbff86d9e5c1f6d37238462e72641cec7d6b36b5fcb82f2234c5439e"
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "Nextflow",
+      "version": "26.10.7",
+      "release": "https://github.com/nextflow-io/nextflow/releases/tag/v26.10.7",
+      "asset": "https://github.com/nextflow-io/nextflow/releases/download/v26.10.7/nextflow-26.10.7-dist",
+      "sha256": "c54cd4b7be058e8954180b378a8efa6d61085bc433d7d9b06ec2cad2ad6580a6"
+    },
+    {
+      "name": "CellMeta Receipt",
+      "version": "0.2.0",
+      "release": "https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.2.0",
+      "asset": "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.2.0/cellmeta_receipt-0.2.0-py3-none-any.whl",
+      "sha256": "e163ee6031d5672ae856f00c3c8edfb986b0d2d3944222d1f5bed60946b135a7"
+    },
+    {
+      "name": "Counts Matrix Receipt",
+      "version": "0.3.0",
+      "release": "https://github.com/vxxqv/counts-matrix-receipt/releases/tag/v0.3.0",
+      "asset": "https://github.com/vxxqv/counts-matrix-receipt/releases/download/v0.3.0/counts-matrix-receipt-v0.3.0-linux-amd64.tar.gz",
+      "sha256": "c2ae5bff7237c63ec59fb4a69d89ab195c62c36e97d7c8f05dd09a74c0acacab"
+    },
+    {
+      "name": "Eclipse Temurin JRE for Linux x86-64",
+      "version": "21.0.13.1+2",
+      "release": "https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2",
+      "asset": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+      "sha256": "18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0"
+    }
+  ],
+  "hostedVerification": {
+    "run": "https://github.com/vxxqv/vxxqv.github.io/actions/runs/46319786911",
+    "startedAt": "2026-11-29T22:48:07Z",
+    "conclusion": "success",
+    "workflowSource": "https://github.com/vxxqv/vxxqv.github.io/blob/d6a2ae970257ee39cdf489215c4bfc72bc0d4666/.github/workflows/handoff-nextflow.yml",
+    "workflowGitBlob": "f62b19c28cacaf753c05f873fb78c452b49e83f6",
+    "workflowSha256": "4be7e4815a7429156ba86e643bb99a3ea5b5cf4905979aa8c911b1538f2a8634",
+    "cases": {
+      "matched": {
+        "metadata": 0,
+        "counts": 0,
+        "gate": 0
+      },
+      "metadata-drift": {
+        "metadata": 1,
+        "counts": 0,
+        "gate": 1
+      },
+      "counts-drift": {
+        "metadata": 0,
+        "counts": 1,
+        "gate": 1
+      },
+      "invalid": {
+        "metadata": 0,
+        "counts": 2,
+        "gate": 2
+      }
+    }
+  },
+  "validatedAt": "2026-11-30T00:24:24+00:00",
+  "validation": {
+    "package": "roc-validator",
+    "version": "0.14.0",
+    "mode": "extracted archive",
+    "workflowRequired": {
+      "profile": "workflow-ro-crate-1.1",
+      "passed": true,
+      "issueCount": 0
+    },
+    "baseRequired": {
+      "profile": "ro-crate-1.3",
+      "passed": true,
+      "issueCount": 0
+    },
+    "workflowRecommended": {
+      "profile": "workflow-ro-crate-1.1",
+      "issueCount": 2,
+      "issues": [
+        "The author SHOULD have an organizational affiliation.",
+        "The author SHOULD have a Contextual Entity which specifies the organizational `affiliation`."
+      ],
+      "note": "No institutional affiliation was asserted."
+    },
+    "archiveChecks": [
+      "ZIP CRC integrity",
+      "exact file inventory and hashes",
+      "matching Git blob IDs",
+      "workflow and license metadata references",
+      "Bash syntax for both README command blocks"
+    ]
+  },
+  "localVerification": {
+    "platform": "Windows x86-64",
+    "runtime": {
+      "python": "3.14.0",
+      "nextflow": "26.10.7",
+      "java": "21.0.13.1+2",
+      "cellmetaReceipt": "0.2.0",
+      "countsMatrixReceipt": "0.3.0"
+    },
+    "nextflowLint": "passed",
+    "taskReplay": {
+      "command": "python -B integrations/nextflow/handoff/smoke.py --task-only",
+      "conclusion": "passed",
+      "cases": {
+        "matched": {
+          "metadata": 0,
+          "counts": 0,
+          "gate": 0
+        },
+        "metadata-drift": {
+          "metadata": 1,
+          "counts": 0,
+          "gate": 1
+        },
+        "counts-drift": {
+          "metadata": 0,
+          "counts": 1,
+          "gate": 1
+        },
+        "invalid": {
+          "metadata": 0,
+          "counts": 2,
+          "gate": 2
+        }
+      }
+    },
+    "nativeNextflowOrchestration": {
+      "exit": 1,
+      "diagnostic": "Unknown signal: HUP",
+      "stage": "session startup before task execution"
+    },
+    "hostedLinuxOrchestration": "The exact source commit passed all four cases in the linked published run.",
+    "releaseAssets": "All four Linux dependency assets were obtained and checked against the exact hosted workflow's SHA-256 values."
+  },
+  "archiveFiles": [
+    {
+      "path": "LICENSE",
+      "sha256": "954e1d0c480f0f528b8a0e866d6acce9b9b7174ee44122fdcd9a863b234bf76e",
+      "bytes": 1069
+    },
+    {
+      "path": "README.md",
+      "sha256": "7c315ed45dfd8adaf0d66f65961d294d02dda15a53677d965a4f7c9f84dc9330",
+      "bytes": 4099
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/allow-row-reorder.json",
+      "sha256": "6be9748fb2308e7ee4393be4cb141dd9deab3765baaf93bc77f7122f8df137e9",
+      "bytes": 52
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/bundle.json",
+      "sha256": "6a63d39e02d4aa733009edaa801627426bb71e8243fc0369c5707fbef51b469e",
+      "bytes": 140
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/features.tsv",
+      "sha256": "9ce4d7d89dfbd33a38d95903366f620408e4ed378cdf19fee2765371df6e677e",
+      "bytes": 18
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/matrix.mtx",
+      "sha256": "a487f871b36ef50d5bcc04d1fddda23d32de819d4f16ae0b6995e0a6b80f08d1",
+      "bytes": 105
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/metadata.json",
+      "sha256": "1dca1bfe568c824e62dd3da1bccdc45d6c9328075d051fc845cb87b82e31d5e5",
+      "bytes": 680
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/baseline/observations.tsv",
+      "sha256": "e6df5ff835c61a571261b1ae9f05b2f1ae1079740b3f0d0cb086143799065993",
+      "bytes": 24
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/bundle.json",
+      "sha256": "cc58270ea3f926c7e84d0e9eb5c0475b409c2a1eec7285f1b46b8b31ac986327",
+      "bytes": 140
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/counts-receipt.json",
+      "sha256": "1551ef44cc008054fc33da505174307118bfb9aaa1ecfc7c28511a386b3cb8f8",
+      "bytes": 2261
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/features.tsv",
+      "sha256": "b7503c41079f3ec7b57059f5bd3bb5b65fde5569be587287a8b712879be04c9b",
+      "bytes": 21
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/matrix.mtx",
+      "sha256": "618d75e4d43b633831fff6663ca39d2e44006492a7f7bf091bc1d46f01174c02",
+      "bytes": 99
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/metadata-receipt.json",
+      "sha256": "5a51c17f1fbc47f94d21598742f08da1c5719c0145e5cd44a1f2d28eb9dbb64e",
+      "bytes": 1023
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/metadata.json",
+      "sha256": "e450be730ec5641e5fe8a1f37cb9def69d3e1a2eac109a2d763068df27c80581",
+      "bytes": 671
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/counts-drift/observations.tsv",
+      "sha256": "4eeec0f6a0beb231db759c7f88d378e5a410724b50d010e1e2a38ec656346a76",
+      "bytes": 29
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/bundle.json",
+      "sha256": "cc58270ea3f926c7e84d0e9eb5c0475b409c2a1eec7285f1b46b8b31ac986327",
+      "bytes": 140
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/counts-receipt.json",
+      "sha256": "6ebe829d73100f99987f85bda12e1ab01e7f4fdef7f46184e60670edfa9afa2e",
+      "bytes": 1791
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/features.tsv",
+      "sha256": "b7503c41079f3ec7b57059f5bd3bb5b65fde5569be587287a8b712879be04c9b",
+      "bytes": 21
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/matrix.mtx",
+      "sha256": "f67ead3e1cfad15dd19b7c1dcf0024d136cf29ea523291f7aa9a90d4f73feb92",
+      "bytes": 99
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/metadata-receipt.json",
+      "sha256": "312d375bb709ddc517d713fa908cb4c9234cc468ba09c0c3078f8729d0b852b0",
+      "bytes": 1023
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/metadata.json",
+      "sha256": "d0e74983731334e59c36340a92a42413b109f1ac96432978e2d84c44353c62f9",
+      "bytes": 671
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/matched/observations.tsv",
+      "sha256": "4eeec0f6a0beb231db759c7f88d378e5a410724b50d010e1e2a38ec656346a76",
+      "bytes": 29
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/bundle.json",
+      "sha256": "cc58270ea3f926c7e84d0e9eb5c0475b409c2a1eec7285f1b46b8b31ac986327",
+      "bytes": 140
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/counts-receipt.json",
+      "sha256": "6ebe829d73100f99987f85bda12e1ab01e7f4fdef7f46184e60670edfa9afa2e",
+      "bytes": 1791
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/features.tsv",
+      "sha256": "b7503c41079f3ec7b57059f5bd3bb5b65fde5569be587287a8b712879be04c9b",
+      "bytes": 21
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/matrix.mtx",
+      "sha256": "f67ead3e1cfad15dd19b7c1dcf0024d136cf29ea523291f7aa9a90d4f73feb92",
+      "bytes": 99
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/metadata-receipt.json",
+      "sha256": "10738f1746209490d247cd52672dc59f56c6cc5c3162337bc4b1f644ace43b09",
+      "bytes": 2926
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/metadata.json",
+      "sha256": "78baee26d675ed657df54dbfb387472fcbe0ca81971f9cfe3f804f30462125e2",
+      "bytes": 663
+    },
+    {
+      "path": "guides/single-cell-handoff/files/examples/metadata-drift/observations.tsv",
+      "sha256": "4eeec0f6a0beb231db759c7f88d378e5a410724b50d010e1e2a38ec656346a76",
+      "bytes": 29
+    },
+    {
+      "path": "integrations/nextflow/handoff/README.md",
+      "sha256": "748bedae1db31bc64833c9f9df8e18250355136fc982e12c2c4afc9c859513de",
+      "bytes": 3051
+    },
+    {
+      "path": "integrations/nextflow/handoff/github-summary.md",
+      "sha256": "091bd8852e67be427158bc7d2433cf9dfc6d475b4a6ea061e1a279632570c898",
+      "bytes": 1579
+    },
+    {
+      "path": "integrations/nextflow/handoff/main.nf",
+      "sha256": "4b7be31f5be02f40c788efb253f0418b12940d5d60ae28f8124e17617a151775",
+      "bytes": 1467
+    },
+    {
+      "path": "integrations/nextflow/handoff/run_check.py",
+      "sha256": "454ee71d5cd9ed33b2cdbcb34fe071b2516704f4560904bf83f9b72fe579d7af",
+      "bytes": 5583
+    },
+    {
+      "path": "integrations/nextflow/handoff/smoke.py",
+      "sha256": "5ded65ee9b25076a45f96cee08bad9dd2590e8d2256639e4217cb0378cc6cfbc",
+      "bytes": 3419
+    },
+    {
+      "path": "integrations/nextflow/handoff/summarize.py",
+      "sha256": "cf7c8e12bbff86d9e5c1f6d37238462e72641cec7d6b36b5fcb82f2234c5439e",
+      "bytes": 3257
+    },
+    {
+      "path": "ro-crate-metadata.json",
+      "sha256": "5a96456c39664554c4853287903490bb6521ced984666a49d456faa7d5901c46",
+      "bytes": 21489
+    },
+    {
+      "path": "source-manifest.json",
+      "sha256": "ad38825ddc676ca1f7757dc2e27c8c718b6507f0dc57c3e91081f055fa1d386a",
+      "bytes": 11545
+    }
+  ]
+}
