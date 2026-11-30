@@ -136,6 +136,33 @@ class FirstUseTest(unittest.TestCase):
         checksum = (ROOT / GUIDE_PATH.strip("/") / "SHA256SUMS.txt").read_text(encoding="ascii").split()[0]
         self.assertEqual(hashlib.sha256(download.value.path().read_bytes()).hexdigest(), checksum)
 
+    def test_workflow_and_captured_run_downloads_are_reachable_by_keyboard(self):
+        page = self.page(320, java_script_enabled=False, forced_colors="active")
+        self.assertTrue(page.goto(self.base_url + GUIDE_PATH).ok)
+        page.get_by_role("link", name="Run with Nextflow").press("Enter")
+        expect(page).to_have_url(self.base_url + GUIDE_PATH + "#nextflow-handoff")
+        section = page.get_by_role("region", name="Run the Nextflow workflow")
+        expect(section).to_be_focused()
+        page.keyboard.press("Tab")
+        link = section.get_by_role("link", name="Download the runnable Nextflow source (ZIP)")
+        expect(link).to_be_focused()
+        expect(link).to_have_css("outline-style", "solid")
+        with page.expect_download() as download:
+            page.keyboard.press("Enter")
+        path = "single-cell-handoff-nextflow.validation.json"
+        response = page.request.get(self.base_url + GUIDE_PATH + path)
+        self.assertTrue(response.ok)
+        report = response.json()
+        self.assertEqual(download.value.suggested_filename, report["crate"])
+        self.assertEqual(hashlib.sha256(download.value.path().read_bytes()).hexdigest(), report["sha256"])
+        for name in (
+            "Workflow validation and checksum (JSON)", "Passing Linux run",
+            "Nextflow example and commands", "Download the captured run",
+        ):
+            page.keyboard.press("Tab")
+            expect(page.get_by_role("link", name=name)).to_be_focused()
+        self.no_horizontal_overflow(page)
+
     def test_handoff_replay_controls_show_exact_changes_and_independent_binding(self):
         page = self.page(320, forced_colors="active", reduced_motion="reduce")
         requests = []
