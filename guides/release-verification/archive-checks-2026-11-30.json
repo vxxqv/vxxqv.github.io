@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "verification_date": "2026-11-30",
+  "verifier": "https://github.com/vxxqv/workflow-verification-skills/releases/tag/v0.4.0",
+  "verified_source_files": 545,
+  "releases": [
+    {
+      "project": "Artifact Doctor",
+      "tag": "v0.4.0",
+      "release": "https://github.com/vxxqv/gh-artifact-doctor/releases/tag/v0.4.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24665322",
+      "source_filename": "artifact-doctor-v0.4.0-source.zip",
+      "source_sha256": "5fbe666cb943584e63b2dfd1e855bd7f6217a2efe801966b84cb603850c8685e",
+      "git_commit": "c338411e728d78afd1842e4bb81f970fe2409904",
+      "matched_files": 35
+    },
+    {
+      "project": "CellMeta Receipt",
+      "tag": "v0.4.0",
+      "release": "https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.4.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24666116",
+      "source_filename": "cellmeta-receipt-v0.4.0-source.zip",
+      "source_sha256": "6d37a86a171bb838842b6eb1438e0a3d705f16aee03499a6f1d90e733d062c7b",
+      "git_commit": "cf6fb5b58e3fb979198fa91c7f4dce9d66fbd854",
+      "matched_files": 78
+    },
+    {
+      "project": "Conda Publish Trace",
+      "tag": "v0.2.0",
+      "release": "https://github.com/vxxqv/conda-publish-trace/releases/tag/v0.2.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24665428",
+      "source_filename": "conda-publish-trace-v0.2.0-source.zip",
+      "source_sha256": "db993efbf37b12c9b393e2d1a479c64a0c10fa8ef6a2566968c24dcc25c5011d",
+      "git_commit": "0c18bbfa3280214a95f069f8fe173df2cf0947cb",
+      "matched_files": 33
+    },
+    {
+      "project": "Counts Matrix Receipt",
+      "tag": "v0.4.0",
+      "release": "https://github.com/vxxqv/counts-matrix-receipt/releases/tag/v0.4.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24664507",
+      "source_filename": "counts-matrix-receipt-v0.4.0-source.zip",
+      "source_sha256": "50335c1c221fcc3240e1aa66192beec813d53a19a43dc10945379eea9cad4a58",
+      "git_commit": "09ca640d88c4c88b8b61c2d61572d60c3268ad4d",
+      "matched_files": 69
+    },
+    {
+      "project": "Donor Split Audit",
+      "tag": "v0.3.0",
+      "release": "https://github.com/vxxqv/donor-split-audit/releases/tag/v0.3.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24664330",
+      "source_filename": "donor-split-audit-0.3.0-source.zip",
+      "source_sha256": "04aef1761dba9277f45b7e6cc8d3a0186b0d5f43ced52238f01ff3dfc11a21e1",
+      "git_commit": "d617e8a8618f785e2bd8da83c1c52c0c8553b5de",
+      "matched_files": 40
+    },
+    {
+      "project": "HGNC Release Audit",
+      "tag": "v0.2.1",
+      "release": "https://github.com/vxxqv/hgnc-release-audit/releases/tag/v0.2.1",
+      "source_doi": "https://doi.org/10.5281/zenodo.24665757",
+      "source_filename": "hgnc-release-audit-v0.2.1-source.zip",
+      "source_sha256": "e20ee494d33cd30735ad61ff5536e881ac9fa763c2604560eaa9a561c5f4fd1c",
+      "git_commit": "2f067afb7b9c7c1aafe44bcd6b6ba87b755c1558",
+      "matched_files": 44
+    },
+    {
+      "project": "Omics Design Audit",
+      "tag": "v0.2.0",
+      "release": "https://github.com/vxxqv/omics-design-audit/releases/tag/v0.2.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24664339",
+      "source_filename": "omics-design-audit-0.2.0-source.zip",
+      "source_sha256": "3d0a833ca6d15fa31b250cf26fcec0afca24812f6d1eba1658dc535728b387de",
+      "git_commit": "712bac4a14806512ef54dd998c0cb2ec113107ff",
+      "matched_files": 54
+    },
+    {
+      "project": "ResultReview",
+      "tag": "v0.2.0",
+      "release": "https://github.com/vxxqv/resultreview/releases/tag/v0.2.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24665532",
+      "source_filename": "resultreview-v0.2.0-source.zip",
+      "source_sha256": "08d2c857048f1904aa30f4a15667053c5741aadecf563c90af25e8f7d1b8f39f",
+      "git_commit": "51ff9952daa6a525fb6f54c44ec14ae9c005a887",
+      "matched_files": 71
+    },
+    {
+      "project": "Spatial QC Ledger",
+      "tag": "v0.1.3",
+      "release": "https://github.com/vxxqv/spatial-qc-ledger/releases/tag/v0.1.3",
+      "source_doi": "https://doi.org/10.5281/zenodo.24664016",
+      "source_filename": "spatial-qc-ledger-v0.1.3-source.zip",
+      "source_sha256": "bd2c91e71c8a1194f68c7897d6a6ac70615093897cc7595796e83fba24d705aa",
+      "git_commit": "26710e3cfc6a64ab663aed740dee400dad4070df",
+      "matched_files": 45
+    },
+    {
+      "project": "Table Contract Check",
+      "tag": "v0.4.0",
+      "release": "https://github.com/vxxqv/table-contract-check/releases/tag/v0.4.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24663897",
+      "source_filename": "table-contract-check-v0.4.0-source.zip",
+      "source_sha256": "8aab941f920b87dd1eb4f8eac5d1ce5218ed1a882327d9383a36e6b2967c554d",
+      "git_commit": "09f4180fe7155ff40f13d87360f28b6eb6404825",
+      "matched_files": 28
+    },
+    {
+      "project": "Workflow Verification Skills",
+      "tag": "v0.4.0",
+      "release": "https://github.com/vxxqv/workflow-verification-skills/releases/tag/v0.4.0",
+      "source_doi": "https://doi.org/10.5281/zenodo.24666230",
+      "source_filename": "workflow-verification-skills-v0.4.0-source.zip",
+      "source_sha256": "373f2aecda2e800582ae48f39ccff555b7a56609c0638920e485be3342f96265",
+      "git_commit": "687b739f0d4bef585bc4898535f003f4fd50a211",
+      "matched_files": 48
+    }
+  ]
+}

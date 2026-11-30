@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import unittest
 from urllib.parse import unquote, urlsplit
@@ -63,3 +64,22 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
         self.assertIn("https://zenodo.org/records/24665532/files/resultreview-v0.2.0-source.zip?download=1", page.links)
         self.assertIn("--commit 51ff9952daa6a525fb6f54c44ec14ae9c005a887", html)
         self.assertIn("--prefix resultreview-v0.2.0/", html)
+
+    def test_archive_verification_record_pins_versions_and_digests(self):
+        page = read_page(GUIDE / "index.html")
+        record = "archive-checks-2026-11-30.json"
+        self.assertIn(record, page.links)
+        archive = json.loads((GUIDE / record).read_text(encoding="utf-8"))
+        self.assertEqual(archive["verification_date"], "2026-11-30")
+        rows = archive["releases"]
+        self.assertEqual(len(rows), 11)
+        self.assertEqual(len({row["source_doi"] for row in rows}), len(rows))
+        self.assertEqual(sum(row["matched_files"] for row in rows), archive["verified_source_files"])
+        self.assertEqual(archive["verified_source_files"], 545)
+        for row in rows:
+            with self.subTest(project=row["project"]):
+                self.assertRegex(row["source_sha256"], r"^[0-9a-f]{64}$")
+                self.assertRegex(row["git_commit"], r"^[0-9a-f]{40}$")
+                self.assertTrue(row["release"].endswith("/releases/tag/" + row["tag"]))
+                self.assertTrue(row["source_doi"].startswith("https://doi.org/10.5281/zenodo."))
+                self.assertTrue(row["source_filename"].endswith(".zip"))
