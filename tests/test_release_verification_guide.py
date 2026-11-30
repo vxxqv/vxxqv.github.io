@@ -29,10 +29,10 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
         links = read_page(GUIDE / "index.html").links
         tools = {
             "omics-design-audit": ("cli", "24664339"),
-            "hgnc-release-audit": ("guide", "24663461"),
+            "hgnc-release-audit": ("guide", "24665757"),
             "spatial-qc-ledger": ("guide", "24664016"),
             "donor-split-audit": ("guide", "24664330"),
-            "cellmeta-receipt": ("guide", "24665550"),
+            "cellmeta-receipt": ("guide", "24666116"),
             "counts-matrix-receipt": ("guide", "24664507"),
         }
         for tool, (anchor, record) in tools.items():
@@ -40,17 +40,17 @@ class ReleaseVerificationGuideTest(unittest.TestCase):
                 self.assertIn(f"https://github.com/vxxqv/{tool}/releases/latest", links)
                 self.assertIn(f"https://vxxqv.github.io/{tool}/#{anchor}", links)
                 self.assertIn(f"https://doi.org/10.5281/zenodo.{record}", links)
-        example = "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.3.0/"
+        example = "https://github.com/vxxqv/cellmeta-receipt/releases/download/v0.4.0/"
         self.assertEqual(
             {link for link in links if "/releases/download/" in link},
             {
-                example + "cellmeta_receipt-0.3.0-py3-none-any.whl",
+                example + "cellmeta_receipt-0.4.0-py3-none-any.whl",
                 example + "SHA256SUMS.txt",
                 "https://github.com/vxxqv/workflow-verification-skills/releases/download/v0.4.0/check-source-archive.zip",
             },
         )
-        self.assertIn("https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.3.0", links)
-        self.assertIn("https://doi.org/10.5281/zenodo.24665550", links)
+        self.assertIn("https://github.com/vxxqv/cellmeta-receipt/releases/tag/v0.4.0", links)
+        self.assertIn("https://doi.org/10.5281/zenodo.24666116", links)
 
     def test_source_archive_example_pins_the_record_and_full_commit(self):
         path = GUIDE / "index.html"
