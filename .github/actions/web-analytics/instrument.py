@@ -35,8 +35,9 @@ def allow(policy: str, directive: str, *sources: str) -> str:
 
 
 class Document(HTMLParser):
-    def __init__(self, html: str):
+    def __init__(self, html: str, loader_url: str):
         super().__init__(convert_charrefs=False)
+        self.loader_url = loader_url
         self.lines = [0, *(m.end() for m in re.finditer("\n", html))]
         self.edits = []
         self.body_end = None
@@ -44,13 +45,13 @@ class Document(HTMLParser):
         self.feed(html)
         self.close()
 
-    def offset(self):
+    def position(self):
         line, column = self.getpos()
         return self.lines[line - 1] + column
 
     def handle_endtag(self, tag):
         if tag == "body":
-            self.body_end = self.offset()
+            self.body_end = self.position()
 
     def handle_starttag(self, tag, attrs):
         fields = dict(attrs)
@@ -59,13 +60,13 @@ class Document(HTMLParser):
         if tag != "meta" or (fields.get("http-equiv") or "").lower() != "content-security-policy":
             return
         policy = fields["content"]
-        revised = allow(policy, "script-src", "'self'", BEACON)
+        revised = allow(policy, "script-src", self.loader_url, BEACON)
         if re.search(r"(?:^|;)\s*script-src-elem\s", policy, re.I):
-            revised = allow(revised, "script-src-elem", "'self'", BEACON)
+            revised = allow(revised, "script-src-elem", self.loader_url, BEACON)
         revised = allow(revised, "connect-src", COLLECTOR)
         if revised != policy:
             meta = '<meta http-equiv="Content-Security-Policy" content="' + escape(revised, quote=True) + '">'
-            start = self.offset()
+            start = self.position()
             self.edits.append((start, start + len(self.get_starttag_text()), meta))
 
 
@@ -79,9 +80,12 @@ def instrument(root: Path) -> None:
         raise ValueError(f"Existing asset conflicts with {loader}")
     shutil.copyfile(JS, loader)
     changed = 0
+    slug = os.environ.get("GITHUB_REPOSITORY", "").split("/")[-1]
+    prefix = "" if slug in ("", "vxxqv.github.io") else quote(slug) + "/"
+    loader_url = f"https://vxxqv.github.io/{prefix}{JS.name}"
     for page in pages:
         html = page.read_bytes().decode("utf-8")
-        doc = Document(html)
+        doc = Document(html, loader_url)
         if doc.installed:
             continue
         url = quote(Path(os.path.relpath(loader, page.parent)).as_posix(), safe="/.")
