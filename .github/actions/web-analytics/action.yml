@@ -1,0 +1,15 @@
+name: Install Web Analytics for GitHub Pages
+description: Add the portfolio's Cloudflare beacon to the published HTML.
+inputs:
+  directory:
+    description: Directory containing the built site
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Instrument the published HTML
+      shell: bash
+      env:
+        SITE_DIRECTORY: ${{ inputs.directory }}
+      run: python3 "$GITHUB_ACTION_PATH/instrument.py" "$SITE_DIRECTORY"
+
